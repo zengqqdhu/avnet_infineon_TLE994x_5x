@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<image xsdVersion="2.0" version="1.3.0">
+	<functionalGroup name="Motorcontrol">
+		<componentInstance name="g_focExampleControlInputParam" displayName="FocExampleControlInput" sourceName="FocExampleControlInput">
+			<param name="enable" displayName="Enable" sourceName="enable" index="0x5100" subIndexCount="0" accessMode="readWrite" isPartOfParSet="false" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>This control input enables or disables the control</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="referenceSpeed" displayName="Reference speed" sourceName="referenceSpeed" index="0x5101" subIndexCount="0" accessMode="readWrite" isPartOfParSet="false" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="int16_t" physicalUnit="rpm" decimalPlaces="0" step="1.0">
+				<description>Reference speed in rpm</description>
+				<minTU>-7000</minTU>
+				<maxTU>6999</maxTU>
+				<minPU>-7000</minPU>
+				<maxPU>6999</maxPU>
+			</param>
+			<param name="resetErrors" displayName="Reset Errors" sourceName="resetErrors" index="0x5102" subIndexCount="0" accessMode="readWrite" isPartOfParSet="false" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>This control input resets all errors</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_errorCollectParam" displayName="ErrorCollect" sourceName="ErrorCollect">
+			<param name="error_bdrv_faultOverCurrent" displayName="Bridge Driver: Fault Over Current" sourceName="error_bdrv_faultOverCurrent" index="0x5300" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]Bridge Driver: Fault Over Current.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_bdrv_faultOverVoltage" displayName="Bridge Driver: Fault Over Voltage" sourceName="error_bdrv_faultOverVoltage" index="0x5301" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]Bridge Driver: Fault Over Voltage.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_bdrv_faultUnderVoltage" displayName="Bridge Driver: Fault Under Voltage" sourceName="error_bdrv_faultUnderVoltage" index="0x5302" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]Bridge Driver: Fault Under Voltage.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_ccu7_faultTrap" displayName="CCU7: Fault Trap" sourceName="error_ccu7_faultTrap" index="0x5303" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]CCU7: Fault Trap.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_csa_faultBist" displayName="CSA: Fault BIST" sourceName="error_csa_faultBist" index="0x5304" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]CSA: Fault BIST.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_csa_faultOverCurrent" displayName="CSA: Fault Over Current" sourceName="error_csa_faultOverCurrent" index="0x5305" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]CSA: Fault Over Current.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+			<param name="error_errorActive" displayName="Error Active" sourceName="error_errorActive" index="0x5306" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="bool" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]Error Active.</description>
+				<minTU>false</minTU>
+				<maxTU>true</maxTU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_focParam" displayName="SimpleAsFOC" sourceName="SimpleAsFOC">
+			<param name="speedPiPropGain" displayName="Speed pi proportional gain" sourceName="speedPiPropGain" index="0x5002" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="Nm/rpm" decimalPlaces="6" step="1E-06">
+				<description>Speed pi proportional gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>32766.999999999996</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>8.448348632873257</maxPU>
+			</param>
+			<param name="speedPiIntegGain" displayName="Speed pi integral gain" sourceName="speedPiIntegGain" index="0x5003" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="Nm/rpms" decimalPlaces="6" step="1E-06">
+				<description>Speed pi integral gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>1.0</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>0.12891550390443524</maxPU>
+			</param>
+			<param name="refTorqueUpperLimit" displayName="Reference torque upper limit" sourceName="refTorqueUpperLimit" index="0x5004" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="int16_t" physicalUnit="Nm" decimalPlaces="3" step="0.001">
+				<description>Sets the upper limit of the speed PI controller.</description>
+				<minTU>-1031</minTU>
+				<maxTU>1031</maxTU>
+				<minPU>-1.031</minPU>
+				<maxPU>1.031</maxPU>
+			</param>
+			<param name="refTorqueLowerLimit" displayName="Reference torque lower limit" sourceName="refTorqueLowerLimit" index="0x5005" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="int16_t" physicalUnit="Nm" decimalPlaces="3" step="0.001">
+				<description>Sets the lower limit of the speed PI controller.</description>
+				<minTU>-1031</minTU>
+				<maxTU>1031</maxTU>
+				<minPU>-1.031</minPU>
+				<maxPU>1.031</maxPU>
+			</param>
+			<param name="estimatedSpeed" displayName="Estimated speed" sourceName="estimatedSpeed" index="0x5023" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="rpm" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]This output shows the estimated speed.</description>
+				<minTU>0</minTU>
+				<maxTU>3999</maxTU>
+				<minPU>-4000.0</minPU>
+				<maxPU>3999.0</maxPU>
+			</param>
+			<param name="dCurrent" displayName="D current" sourceName="dCurrent" index="0x5024" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="2" step="0.01">
+				<description>[PDO_OUT]This output shows the D current value.</description>
+				<minTU>0</minTU>
+				<maxTU>1199</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.99</maxPU>
+			</param>
+			<param name="qCurrent" displayName="Q current" sourceName="qCurrent" index="0x5025" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="2" step="0.01">
+				<description>[PDO_OUT]This output shows the Q current value.</description>
+				<minTU>0</minTU>
+				<maxTU>1199</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.99</maxPU>
+			</param>
+			<param name="referenceTorque" displayName="Reference torque" sourceName="referenceTorque" index="0x5026" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="Nm" decimalPlaces="3" step="0.001">
+				<description>[PDO_OUT]This output shows the reference torque value.</description>
+				<minTU>0</minTU>
+				<maxTU>1031</maxTU>
+				<minPU>-1.031</minPU>
+				<maxPU>1.031</maxPU>
+			</param>
+			<param name="dcInputVoltage" displayName="DC input voltage" sourceName="dcInputVoltage" index="0x5028" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="V" decimalPlaces="2" step="0.01">
+				<description>[PDO_OUT]This output shows the DC input voltage value.</description>
+				<minTU>0</minTU>
+				<maxTU>2399</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>23.99</maxPU>
+			</param>
+			<param name="dcInputCurrent" displayName="DC input current" sourceName="dcInputCurrent" index="0x5027" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="2" step="0.01">
+				<description>[PDO_OUT]This output shows the DC input current value.</description>
+				<minTU>0</minTU>
+				<maxTU>1199</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.99</maxPU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_modulatorParam" displayName="Modulator" sourceName="Modulator">
+			<param name="modulationMethod" displayName="Modulation Method" sourceName="modulationMethod" index="0x5400" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint8_t" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>Modulation method to be used (SVM, TopFlat, BottomFlat).</description>
+				<enumEntry name="SVM" value="0"/>
+				<enumEntry name="TopFlat" value="1"/>
+				<enumEntry name="BottomFlat" value="2"/>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_speedEstimatorParam" displayName="SpeedEstimator" sourceName="SpeedEstimator_F16">
+			<param name="angleGain" displayName="Angle gain" sourceName="angleGain" index="0x4701" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="1/s" decimalPlaces="3" step="0.001">
+				<description>Angle gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>32767</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>16384000.000000004</maxPU>
+			</param>
+			<param name="speedGain" displayName="Speed gain" sourceName="speedGain" index="0x4702" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="1/s^2" decimalPlaces="3" step="0.001">
+				<description>Speed gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>32767</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>5460303066.471282</maxPU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_focControllerParam" displayName="FocController" sourceName="FocController_F16">
+			<param name="propGain" displayName="PI controller proportional gain" sourceName="propGain" index="0x4200" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="V/A" decimalPlaces="6" step="1E-06">
+				<description>Proportional gain of the PI controller for d current</description>
+				<minTU>0.0</minTU>
+				<maxTU>1.0</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>2.0</maxPU>
+			</param>
+			<param name="integGain" displayName="PI controller integral gain" sourceName="integGain" index="0x4201" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="V/As" decimalPlaces="6" step="1E-06">
+				<description>Integral gain of the PI controller for d current</description>
+				<minTU>0.0</minTU>
+				<maxTU>1.0</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>40000.0</maxPU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_iToFParam" displayName="IToFController" sourceName="IToFController_F16">
+			<param name="currentVecAngle" displayName="Current vector angle" sourceName="currentVecAngle" index="0x4312" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="rad" decimalPlaces="4" step="0.0001">
+				<description>[PDO_OUT]Angle of the output current vector. 0xFFFFFFFF = 2*pi = 360degree</description>
+				<minTU>0</minTU>
+				<maxTU>62831</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>6.2831</maxPU>
+			</param>
+			<param name="refCurrentReal" displayName="Reference d current" sourceName="refCurrentReal" index="0x4313" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="int32_t" physicalUnit="A" decimalPlaces="3" step="0.001">
+				<description>[PDO_OUT]This output represents the direct current of the IToFController.</description>
+				<minTU>-12000</minTU>
+				<maxTU>11999</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.999</maxPU>
+			</param>
+			<param name="refCurrentImag" displayName="Reference q current" sourceName="refCurrentImag" index="0x4314" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="int32_t" physicalUnit="A" decimalPlaces="3" step="0.001">
+				<description>[PDO_OUT]This output represents the quadrature current of the IToFController.</description>
+				<minTU>-12000</minTU>
+				<maxTU>11999</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.999</maxPU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_refCurrentGenParam" displayName="RefCurrentGen" sourceName="RefCurrentGen_F16">
+			<param name="calcMode" displayName="Reference current generation mode" sourceName="calcMode" index="0x4601" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint8_t" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>Calculation mode used for reference current generation</description>
+				<enumEntry name="Zero D-Current" value="0"/>
+				<enumEntry name="MTPA" value="1"/>
+				<enumEntry name="Field Weakening" value="2"/>
+				<enumEntry name="Field Weakening with Feedback PI Controller" value="3"/>
+			</param>
+			<param name="maxCurrentAmplitude" displayName="Maximum current amplitude" sourceName="maxCurrentAmplitude" index="0x4606" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="3" step="0.001">
+				<description>Maximum current amplitude</description>
+				<minTU>0</minTU>
+				<maxTU>11999</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>11.999</maxPU>
+			</param>
+			<param name="fluxFilterTimeConstant" displayName="Time constant of the flux linkage filter" sourceName="fluxFilterTimeConstant" index="0x4607" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="us" decimalPlaces="3" step="0.001">
+				<description>Time constant of the filter for the flux linkage input to the current and torque tables</description>
+				<minTU>0</minTU>
+				<maxTU>32767000</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>32767.0</maxPU>
+			</param>
+			<param name="feedbackPiPropGain" displayName="feedback pi proportional gain" sourceName="feedbackPiPropGain" index="0x4609" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="A/V" decimalPlaces="6" step="1E-06">
+				<description>feedback pi proportional gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>32767</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>16383.5</maxPU>
+			</param>
+			<param name="feedbackPiIntegGain" displayName="feedback pi integral gain" sourceName="feedbackPiIntegGain" index="0x460A" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="float" physicalUnit="As/V" decimalPlaces="6" step="1E-06">
+				<description>feedback pi integral gain</description>
+				<minTU>0.0</minTU>
+				<maxTU>32767</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>32767000.0</maxPU>
+			</param>
+			<param name="refCurrentD" displayName="Reference d current" sourceName="refCurrentD" index="0x4611" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="int32_t" physicalUnit="A" decimalPlaces="3" step="0.001">
+				<description>[PDO_OUT]This output represents the reference direct current.</description>
+				<minTU>-12000</minTU>
+				<maxTU>11999</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.999</maxPU>
+			</param>
+			<param name="refCurrentQ" displayName="Reference q current" sourceName="refCurrentQ" index="0x4612" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="0" isRuntimeConst="false" dataTypeTU="int32_t" physicalUnit="A" decimalPlaces="3" step="0.001">
+				<description>[PDO_OUT]This output represents the reference quadarature current.</description>
+				<minTU>-12000</minTU>
+				<maxTU>11999</maxTU>
+				<minPU>-12.0</minPU>
+				<maxPU>11.999</maxPU>
+			</param>
+			<param name="limitedRefTorque" displayName="Limited reference torque" sourceName="limitedRefTorque" index="0x4613" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="mNm" decimalPlaces="4" step="0.0001">
+				<description>[PDO_OUT]Limited reference torque</description>
+				<minTU>0</minTU>
+				<maxTU>10312684</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>1031.2685</maxPU>
+			</param>
+			<param name="turnOffBehavior" displayName="Turn-off behavior" sourceName="turnOffBehavior" index="0x4614" subIndexCount="0" accessMode="readOnly" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint8_t" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>[PDO_OUT]Turn-off behavior</description>
+				<enumEntry name="Safe" value="0"/>
+				<enumEntry name="Potential overvoltage" value="1"/>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_powerLimitationParam" displayName="PowerLimitation" sourceName="PowerLimitation">
+			<param name="phaseRes" displayName="Phase resistance" sourceName="phaseRes" index="0x4800" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="Ohm" decimalPlaces="3" step="0.001">
+				<description>Phase resistance</description>
+				<minTU>0</minTU>
+				<maxTU>1999</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>1.999</maxPU>
+			</param>
+			<param name="supplyCurrentLimit" displayName="Supply current limit" sourceName="supplyCurrentLimit" index="0x4801" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="1" step="0.1">
+				<description>Supply current limit</description>
+				<minTU>0</minTU>
+				<maxTU>119</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>11.9</maxPU>
+			</param>
+			<param name="recCurrentLimit" displayName="Recuperation current limit" sourceName="recCurrentLimit" index="0x4802" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="true" userLevel="1" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="A" decimalPlaces="1" step="0.1">
+				<description>Recuperation current limit</description>
+				<minTU>0</minTU>
+				<maxTU>119</maxTU>
+				<minPU>0.0</minPU>
+				<maxPU>11.9</maxPU>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_measurementADCParam" displayName="MeasurementADC" sourceName="MeasurementADC_F16_TLE994x_5x">
+			<param name="csaGain" displayName="CSA gain" sourceName="csaGain" index="0x3100" subIndexCount="0" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="true" visible="true" userLevel="2" isRuntimeConst="false" dataTypeTU="uint8_t" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>Current sense amplifier gain</description>
+				<enumEntry name="11.3" value="0"/>
+				<enumEntry name="14.65" value="1"/>
+				<enumEntry name="20.65" value="2"/>
+				<enumEntry name="25.1" value="3"/>
+				<enumEntry name="35.1" value="4"/>
+				<enumEntry name="50.1" value="5"/>
+			</param>
+		</componentInstance>
+		<componentInstance name="g_tbStreamingParam" displayName="TbStreaming" sourceName="TbStreaming">
+			<param name="txPointers" displayName="Tx pointers" sourceName="txPointers" index="0x3400" subIndexCount="16" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" visible="false" userLevel="0" isRuntimeConst="false" dataTypeTU="uint32_t" physicalUnit="" decimalPlaces="0" step="1.0">
+				<description>Array of pointers that can be changed to send selected SPI data.</description>
+				<minTU>0</minTU>
+				<maxTU>4294967295</maxTU>
+				<minPU>0</minPU>
+				<maxPU>4294967295</maxPU>
+			</param>
+		</componentInstance>
+	</functionalGroup>
+</image>

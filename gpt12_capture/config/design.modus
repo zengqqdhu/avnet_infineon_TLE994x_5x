@@ -1,0 +1,334 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration app="BACKEND" formatVersion="14" lastSavedWith="Configurator Backend" lastSavedWithVersion="3.50.0" xmlns="http://cypress.com/xsd/cydesignfile_v5">
+    <Devices>
+        <Device mpn="TLE9954EQA40">
+            <BlockConfig>
+                <Personality template="motix_litix_bootrom" version="1.1">
+                    <Block location="bootrom[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="EEPROM_SIZE" value="2"/>
+                        <Param id="UBSL_SIZE" value="1"/>
+                        <Param id="UCODE_SIZE" value="33"/>
+                        <Param id="UDATA_SIZE" value="0"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="itfo" value="56"/>
+                        <Param id="nac" value="6"/>
+                        <Param id="nad" value="255"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_gpt12" version="3.0">
+                    <Block location="gpt12[0].gpt12[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="caprel" value="true"/>
+                        <Param id="caprel_intr_generation" value="true"/>
+                        <Param id="caprel_intr_isr_is_used" value="true"/>
+                        <Param id="caprel_intr_isr_name" value="gpt12_caprel_handler"/>
+                        <Param id="cr_irq_mapping" value="GPT12_IPTR_CRIRPTR_IRQ0"/>
+                        <Param id="cr_val_ticks" value="2000"/>
+                        <Param id="cr_val_unit" value="0"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="nvic_node0_en" value="true"/>
+                        <Param id="nvic_node0_prio" value="3"/>
+                        <Param id="nvic_node0_show_mapped_intr" value="true"/>
+                        <Param id="nvic_node1_en" value="false"/>
+                        <Param id="nvic_node1_prio" value="0"/>
+                        <Param id="nvic_node1_show_mapped_intr" value="false"/>
+                        <Param id="t3_bps1" value="8"/>
+                        <Param id="t3_eud" value="GPT12_PISEL_IST3EUD_T3EUDA"/>
+                        <Param id="t3_ext_ud_enable" value="GPT12_T3CON_T3UDE_T3UD"/>
+                        <Param id="t3_insel" value="GPT12_PISEL_IST3IN_T3INA"/>
+                        <Param id="t3_intr_generation" value="false"/>
+                        <Param id="t3_intr_isr_is_used" value="false"/>
+                        <Param id="t3_irq_mapping" value="GPT12_IPTR_T3IRPTR_IRQ0"/>
+                        <Param id="t3_mode" value="GPT12_T3CON_T3M_TIMERMODE"/>
+                        <Param id="t3_mode_param_timer" value="0"/>
+                        <Param id="t3_otl" value="true"/>
+                        <Param id="t3_ou_output_enable" value="GPT12_T3CON_T3OE_DISABLED"/>
+                        <Param id="t3_ud_con" value="GPT12_T3CON_T3UD_UP"/>
+                        <Param id="t3_val_unit" value="1"/>
+                        <Param id="t3_val_us" value="0.0"/>
+                        <Param id="t5_capture_mode_en" value="GPT12_T5CON_T5SC_ENABLED"/>
+                        <Param id="t5_capture_trig" value="GPT12_T5CON_CT3_T3IN"/>
+                        <Param id="t5_capture_trig_sel" value="GPT12_T5CON_CI_ANY"/>
+                        <Param id="t5_clear_en" value="GPT12_T5CON_T5CLR_CLEARED"/>
+                        <Param id="t5_ext_ud_enable" value="GPT12_T5CON_T5UDE_T5UD"/>
+                        <Param id="t5_intr_generation" value="true"/>
+                        <Param id="t5_intr_isr_is_used" value="true"/>
+                        <Param id="t5_intr_isr_name" value="gpt12_timer5_handler"/>
+                        <Param id="t5_irq_mapping" value="GPT12_IPTR_T5IRPTR_IRQ0"/>
+                        <Param id="t5_mode" value="GPT12_T5CON_T5M_TIMERMODE"/>
+                        <Param id="t5_mode_param_timer" value="0"/>
+                        <Param id="t5_remote_con" value="GPT12_T5CON_T5RC_T5R"/>
+                        <Param id="t5_ud_con" value="GPT12_T5CON_T5UD_UP"/>
+                        <Param id="t5_val_ticks" value="0"/>
+                        <Param id="t5_val_unit" value="0"/>
+                        <Param id="t6_bps2" value="4"/>
+                        <Param id="t6_clear_en" value="GPT12_T6CON_T6CLR_NOTCLEARED"/>
+                        <Param id="t6_ext_ud_enable" value="GPT12_T6CON_T6UDE_T6UD"/>
+                        <Param id="t6_intr_generation" value="false"/>
+                        <Param id="t6_intr_isr_is_used" value="false"/>
+                        <Param id="t6_irq_mapping" value="GPT12_IPTR_T6IRPTR_IRQ0"/>
+                        <Param id="t6_mode" value="GPT12_T6CON_T6M_TIMERMODE"/>
+                        <Param id="t6_mode_param_timer" value="0"/>
+                        <Param id="t6_otl" value="false"/>
+                        <Param id="t6_ou_output_enable" value="GPT12_T6CON_T6OE_T6OUT"/>
+                        <Param id="t6_reload_mode_en" value="GPT12_T6CON_T6SR_DISABLED"/>
+                        <Param id="t6_ud_con" value="GPT12_T6CON_T6UD_UP"/>
+                        <Param id="t6_val_ticks" value="0"/>
+                        <Param id="t6_val_unit" value="0"/>
+                        <Param id="timer2" value="false"/>
+                        <Param id="timer4" value="false"/>
+                        <Param id="timer5" value="true"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_gpios" version="1.0">
+                    <Block location="ioss[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="GPIO_0_Handler" value="false"/>
+                        <Param id="GPIO_0_Handler_prio" value="0"/>
+                        <Param id="GPIO_1_Handler" value="false"/>
+                        <Param id="GPIO_1_Handler_prio" value="0"/>
+                        <Param id="GPIO_2_Handler" value="false"/>
+                        <Param id="GPIO_2_Handler_prio" value="0"/>
+                        <Param id="GPIO_3_Handler" value="false"/>
+                        <Param id="GPIO_3_Handler_prio" value="0"/>
+                        <Param id="GPIO_4_Handler" value="false"/>
+                        <Param id="GPIO_4_Handler_prio" value="0"/>
+                        <Param id="GPIO_5_Handler" value="false"/>
+                        <Param id="GPIO_5_Handler_prio" value="0"/>
+                        <Param id="GPIO_6_Handler" value="false"/>
+                        <Param id="GPIO_6_Handler_prio" value="0"/>
+                        <Param id="GPIO_7_Handler" value="false"/>
+                        <Param id="GPIO_7_Handler_prio" value="0"/>
+                        <Param id="GPIO_Handler" value="false"/>
+                        <Param id="GPIO_Handler_prio" value="0"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_gpio" version="4.0">
+                    <Block location="ioss[0].pin[1]" locked="true"/>
+                    <Parameters>
+                        <Param id="OutputMode" value="0"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="direction" value="GPIO_DRVCFG_DIR_IN"/>
+                        <Param id="intr" value="false"/>
+                        <Param id="intr_generation" value="false"/>
+                        <Param id="intr_isr_name" value="gpio_pin1_handler"/>
+                        <Param id="intr_trigger" value="rising_edge"/>
+                        <Param id="output_buffer_configuration" value="GPIO_DRVCFG_OD_PP"/>
+                        <Param id="pull_down" value="GPIO_DRVCFG_PLD_PULL_DOWN_DISABLED"/>
+                        <Param id="pull_up" value="GPIO_DRVCFG_PLU_PULL_UP_DISABLED"/>
+                        <Param id="speed_configuration" value="GPIO_DRVCFG_PD_SPEED0"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_gpio" version="4.0">
+                    <Block location="ioss[0].pin[2]" locked="true"/>
+                    <Parameters>
+                        <Param id="OutputMode" value="0"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="direction" value="GPIO_DRVCFG_DIR_IN"/>
+                        <Param id="intr" value="false"/>
+                        <Param id="intr_generation" value="false"/>
+                        <Param id="intr_isr_name" value="gpio_pin2_handler"/>
+                        <Param id="intr_trigger" value="rising_edge"/>
+                        <Param id="output_buffer_configuration" value="GPIO_DRVCFG_OD_PP"/>
+                        <Param id="pull_down" value="GPIO_DRVCFG_PLD_PULL_DOWN_DISABLED"/>
+                        <Param id="pull_up" value="GPIO_DRVCFG_PLU_PULL_UP_DISABLED"/>
+                        <Param id="speed_configuration" value="GPIO_DRVCFG_PD_SPEED0"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_gpio" version="4.0">
+                    <Block location="ioss[0].pin[4]" locked="true"/>
+                    <Parameters>
+                        <Param id="OutputMode" value="1"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="direction" value="GPIO_DRVCFG_DIR_OUT"/>
+                        <Param id="intr" value="false"/>
+                        <Param id="intr_generation" value="false"/>
+                        <Param id="intr_isr_name" value="gpio_pin4_handler"/>
+                        <Param id="intr_trigger" value="rising_edge"/>
+                        <Param id="output_buffer_configuration" value="GPIO_DRVCFG_OD_PP"/>
+                        <Param id="pull_down" value="GPIO_DRVCFG_PLD_PULL_DOWN_DISABLED"/>
+                        <Param id="pull_up" value="GPIO_DRVCFG_PLU_PULL_UP_DISABLED"/>
+                        <Param id="speed_configuration" value="GPIO_DRVCFG_PD_SPEED0"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_lintrx" version="3.0">
+                    <Block location="lintrx[0].lintrx[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="debug" value="false"/>
+                        <Param id="lin_bus_slope" value="LINTRX_CTRL_SLOPE_NORMAL"/>
+                        <Param id="oc_intr" value="false"/>
+                        <Param id="suspend_monitoring" value="false"/>
+                        <Param id="tsd_intr" value="false"/>
+                        <Param id="txd_input_selection" value="LINTRX_CTRL_TXDSEL_TXDA"/>
+                        <Param id="txd_timout_monitoring" value="false"/>
+                        <Param id="txdto_intr" value="false"/>
+                        <Param id="vsuv_intr" value="false"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_mon" version="3.0">
+                    <Block location="mon[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="cyclic_sense" value="PMU_MON_CTRL_CYC_DISABLED"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="enable" value="PMU_MON_CTRL_EN_ENABLED"/>
+                        <Param id="falling_wake" value="PMU_MON_CTRL_FA_DISABLED"/>
+                        <Param id="mon_falling_intr_generation" value="false"/>
+                        <Param id="mon_falling_intr_isr_is_used" value="false"/>
+                        <Param id="mon_falling_intr_isr_name" value="mon_falling_handler"/>
+                        <Param id="mon_rising_intr_generation" value="false"/>
+                        <Param id="mon_rising_intr_isr_is_used" value="false"/>
+                        <Param id="mon_rising_intr_isr_name" value="mon_rising_handler"/>
+                        <Param id="nvic_node_en" value="false"/>
+                        <Param id="nvic_node_prio" value="0"/>
+                        <Param id="nvic_node_show_mapped_intr" value="false"/>
+                        <Param id="pulldown" value="PMU_MON_CTRL_PD_DISABLED"/>
+                        <Param id="pullup" value="PMU_MON_CTRL_PU_DISABLED"/>
+                        <Param id="rising_wake" value="PMU_MON_CTRL_RI_DISABLED"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_pmu" version="3.0">
+                    <Block location="pmu[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="GPIO_input_pointer_ctrl0" value="PMU_IOWAKECTRL_INP_IOWAKE5"/>
+                        <Param id="GPIO_input_pointer_ctrl1" value="PMU_IOWAKECTRL_INP_IOWAKE6"/>
+                        <Param id="GPIO_wakeup_filter_time_selection" value="PMU_WAKEFILTCTRL_IO_FILT_0"/>
+                        <Param id="IO_wake_source0_enable" value="false"/>
+                        <Param id="IO_wake_source1_enable" value="false"/>
+                        <Param id="MON_wake_source0_enable" value="false"/>
+                        <Param id="MON_wakeup_filter_time_selection" value="PMU_WAKEFILTCTRL_MON_FILT_0"/>
+                        <Param id="VDD1V5NVM_over_voltage_intr_generation" value="false"/>
+                        <Param id="VDD1V5NVM_over_voltage_intr_isr_is_used" value="false"/>
+                        <Param id="VDD1V5NVM_over_voltage_intr_isr_name" value="pmu_vdd1v5nvm_over_voltage_handler"/>
+                        <Param id="VDD1V5_over_voltage_intr_generation" value="false"/>
+                        <Param id="VDD1V5_over_voltage_intr_isr_is_used" value="false"/>
+                        <Param id="VDD1V5_over_voltage_intr_isr_name" value="pmu_vdd1v5_over_voltage_handler"/>
+                        <Param id="VDD1V5_overvoltage_wake_enable" value="false"/>
+                        <Param id="VDD5V_current_limitation_intr_generation" value="false"/>
+                        <Param id="VDD5V_current_limitation_intr_isr_is_used" value="false"/>
+                        <Param id="VDD5V_over_voltage_intr_generation" value="false"/>
+                        <Param id="VDD5V_over_voltage_intr_isr_is_used" value="false"/>
+                        <Param id="VDD5V_over_voltage_intr_isr_name" value="pmu_vdd5v_over_voltage_handler"/>
+                        <Param id="VDD5V_overvoltage_wake_enable" value="false"/>
+                        <Param id="VDD5V_under_voltage_intr_generation" value="false"/>
+                        <Param id="VDD5V_under_voltage_intr_isr_is_used" value="false"/>
+                        <Param id="VDD5V_undervoltage_warning_wake_enable" value="false"/>
+                        <Param id="VDDSNS_current_limitation_intr_generation" value="false"/>
+                        <Param id="VDDSNS_current_limitation_intr_isr_is_used" value="false"/>
+                        <Param id="VSNS_cyclic_enable" value="false"/>
+                        <Param id="VSNS_switch_enable" value="false"/>
+                        <Param id="cyclic_mode_selection" value="PMU_CYCCTRL_MODE_CYCLIC_WAKE"/>
+                        <Param id="cyclic_sense_enable_ctrl0" value="false"/>
+                        <Param id="cyclic_sense_enable_ctrl1" value="false"/>
+                        <Param id="cyclic_wake_timer_exponent" value="PMU_CYCCTRL_CYCWAKEE01_EXP_3"/>
+                        <Param id="cyclic_wake_timer_mantissa" value="PMU_CYCCTRL_CYCWAKEM03_MANT_8"/>
+                        <Param id="debug" value="false"/>
+                        <Param id="external_wake_source0_enable" value="false"/>
+                        <Param id="falling_edge_wake_enable_ctrl0" value="true"/>
+                        <Param id="falling_edge_wake_enable_ctrl1" value="true"/>
+                        <Param id="nvic_node_en" value="false"/>
+                        <Param id="nvic_node_prio" value="0"/>
+                        <Param id="nvic_node_show_mapped_intr" value="false"/>
+                        <Param id="reset_blind_time_selection" value="PMU_RSTCTRL_TFB_TFB_7"/>
+                        <Param id="reset_pin_enable" value="false"/>
+                        <Param id="rising_edge_wake_enable_ctrl0" value="false"/>
+                        <Param id="rising_edge_wake_enable_ctrl1" value="false"/>
+                        <Param id="system_clock_monitor_enable" value="false"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="motix_litix_scu" version="3.0">
+                    <Block location="scu[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="nmi_intr_generation" value="false"/>
+                        <Param id="nmi_intr_isr_is_used" value="false"/>
+                        <Param id="nmi_intr_isr_name" value="scu_nmi_handler"/>
+                        <Param id="ram_bist_en" value="false"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="cpuclk" version="1.0">
+                    <Block location="scu[0].clock[0].cpuclk[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="cpuclk_div" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="filtclk" version="1.0">
+                    <Block location="scu[0].clock[0].filtclk[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="filtclk_div" value="20"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="osc20m" version="1.0">
+                    <Block location="scu[0].clock[0].osc20m[0]" locked="true"/>
+                </Personality>
+                <Personality template="osc80m" version="1.0">
+                    <Block location="scu[0].clock[0].osc80m[0]" locked="true"/>
+                </Personality>
+                <Personality template="osc100k" version="1.0">
+                    <Block location="scu[0].clock[0].osc100k[0]" locked="true"/>
+                </Personality>
+                <Personality template="srcclk" version="1.0">
+                    <Block location="scu[0].clock[0].srcclk[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="pq_div_en" value="false"/>
+                        <Param id="pq_dividend" value="1"/>
+                        <Param id="pq_divisor" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="srcclk" version="1.0">
+                    <Block location="scu[0].clock[0].srcclk[1]" locked="true"/>
+                    <Parameters>
+                        <Param id="pq_div_en" value="false"/>
+                        <Param id="pq_dividend" value="1"/>
+                        <Param id="pq_divisor" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="srcclk" version="1.0">
+                    <Block location="scu[0].clock[0].srcclk[2]" locked="true"/>
+                    <Parameters>
+                        <Param id="pq_div_en" value="false"/>
+                        <Param id="pq_dividend" value="1"/>
+                        <Param id="pq_divisor" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="srcclk" version="1.0">
+                    <Block location="scu[0].clock[0].srcclk[3]" locked="true"/>
+                    <Parameters>
+                        <Param id="pq_div_en" value="false"/>
+                        <Param id="pq_dividend" value="1"/>
+                        <Param id="pq_divisor" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="srcclk" version="1.0">
+                    <Block location="scu[0].clock[0].srcclk[4]" locked="true"/>
+                    <Parameters>
+                        <Param id="pq_div_en" value="false"/>
+                        <Param id="pq_dividend" value="1"/>
+                        <Param id="pq_divisor" value="1"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="sysclk" version="2.0">
+                    <Block location="scu[0].clock[0].sysclk[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="sys0clk_sel" value="0"/>
+                    </Parameters>
+                </Personality>
+                <Personality template="systickclk" version="1.0">
+                    <Block location="scu[0].clock[0].systickclk[0]" locked="true"/>
+                    <Parameters>
+                        <Param id="systickclk_div" value="1"/>
+                    </Parameters>
+                </Personality>
+            </BlockConfig>
+            <Netlist>
+                <Net>
+                    <Port name="gpt12[0].gpt12[0].t2in[0]"/>
+                    <Port name="ioss[0].pin[1].input[0]"/>
+                </Net>
+                <Net>
+                    <Port name="gpt12[0].gpt12[0].t6out[0]"/>
+                    <Port name="ioss[0].pin[4].output[0]"/>
+                </Net>
+            </Netlist>
+        </Device>
+    </Devices>
+</Configuration>

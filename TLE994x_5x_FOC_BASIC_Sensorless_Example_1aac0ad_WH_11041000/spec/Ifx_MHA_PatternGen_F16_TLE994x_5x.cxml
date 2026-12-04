@@ -1,0 +1,72 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="PatternGen_F16_TLE994x_5x" displayName="PatternGen" library="Ifx_MHA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <param name="deadTime" symbolName="CFG_DEADTIME" displayName="Dead time" index="0x3000" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="2" generatePattern="configDefine">
+      <description>This configures the value of the HighSide-LowSide switching dead time. The dead time min value is defined by parameter 'Minimum dead time'.</description>
+      <targetEvent getValueDU="Ifx_MHA_PatternGen_F16_TLE994x_5x_getDeadTime_ns" setValueDU="Ifx_MHA_PatternGen_F16_TLE994x_5x_setDeadTime_ns"/>
+      <defaultPU>0.5</defaultPU>
+   </param>
+   <param name="frequency" symbolName="CFG_FREQUENCY_KHZ" displayName="PWM frequency" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="kHz" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>PWM frequency in kHz</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>20</defaultPU>
+   </param>
+   <param name="minDeadTime" symbolName="CFG_MIN_DEADTIME" displayName="Minimum dead time" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Minimum dead time in us</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="currentLoopFactor" symbolName="CFG_CURRENT_LOOP_FACTOR" displayName="Current loop factor" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Configuration of the factor for the cyclic call of the current control loop. It is an integer multiple of the PWM-cycle.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>6</defaultPU>
+   </param>
+   <param name="faultReactionTrap" symbolName="CFG_FAULT_REACTION_TRAP" displayName="Fault reaction on trap condition" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Fault reaction on trap condition</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+      <enumEntry name="Disable" value="0"/>
+      <enumEntry name="Enable" value="1"/>
+      <enumEntry name="Report Only" value="2"/>
+      <enumEntry name="Report and React" value="3"/>
+   </param>
+   <param name="enableFaultOut" symbolName="CFG_ENABLE_FAULT_OUT" displayName="Enable fault user callback" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Enable fault user callback</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="invertRotation" symbolName="CFG_INVERT_ROTATION" displayName="Inverse rotation direction" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Inverse rotation direction</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <!-- <param name="state" symbolName="p_status.state" displayName="Status_PatternGenerator" index="0x3010" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypePU="uint8_t" dataTypeDU="uint8_t" dataTypeTU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]Status of the Pattern Generator, containing the bit coded errors and the state machine state</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1</defaultPU>
+      <enumEntry name="init" value="0"/>
+      <enumEntry name="off" value="1"/>
+      <enumEntry name="on" value="2"/>
+      <enumEntry name="fault" value="3"/>
+      <enumEntry name="brake" value="4"/>
+   </param> -->
+   <!-- <param name="trap" symbolName="p_status.trap" displayName="TRAP status flag" index="0x3011" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypePU="bool" dataTypeDU="bool" dataTypeTU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]TRAP status flag of the Pattern Generator. In case of a TRAP it is true, otherwise false.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param> -->
+   <!-- <param name="isInStateOn" symbolName="" displayName="Actual state is 'on' indicator" index="0x3012" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypePU="bool" dataTypeDU="bool" dataTypeTU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="0" generatePattern="none">
+      <description>[MON_OUT]This monitoring output returns true, when the pattern generator is in on state, otherwise it returns false.</description>
+      <targetEvent getValueDU="Ifx_MHA_PatternGen_F16_TLE994x_5x_isInStateOn" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="isIdle" symbolName="" displayName="Idle mode active indicator" index="0x3013" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypePU="bool" dataTypeDU="bool" dataTypeTU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="0" generatePattern="none">
+      <description>[MON_OUT]This monitoring output returns true, when the pattern generator idle mode is active, otherwise it returns false.</description>
+      <targetEvent getValueDU="Ifx_MHA_PatternGen_F16_TLE994x_5x_getIdle" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param> -->
+   <!-- <param name="clearFaultIsPending" symbolName="p_clearFault" displayName="Clear fault is pending" index="0x3014" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="1" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]This monitoring output returns whether a clear fault is still pending (true) or was processed (false).</description>
+      <targetEvent getValueDU="Ifx_MHA_PatternGen_F16_TLE994x_5x_clearFaultIsPending" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+   </param> -->
+</component>

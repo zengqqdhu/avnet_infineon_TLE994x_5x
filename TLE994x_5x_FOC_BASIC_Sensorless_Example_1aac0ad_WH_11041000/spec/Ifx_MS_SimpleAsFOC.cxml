@@ -1,0 +1,382 @@
+<?xml version="1.0"?>
+<component xsdVersion="2.0" name="SimpleAsFOC" displayName="SimpleAsFOC" library="Ifx_MS" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <!-- Dynamic parameters (XSDv3 dataObjectType=CONF, dynamicDataObject=true) -->
+   <param name="startUpCurrent" symbolName="startUpCurrentQ15" displayName="Start-up current" index="0x5000" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Start-up current in A.</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getStartUpCurrent" setValueDU="Ifx_MS_SimpleAsFOC_setStartUpCurrent" />
+      <defaultPU>1</defaultPU>
+   </param>
+   <param name="startUpCurrentRampUpRate" symbolName="startUpCurrentRampUpRateQ15" displayName="Start-up current ramp up rate" index="0x5001" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>This configures the ramp up rate of the start-up current.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setStartUpCurrentRampUpRate" />
+      <defaultPU>4.00</defaultPU>
+   </param>
+   <param name="speedPiPropGain" symbolName="speedPiPropGain" displayName="Speed pi proportional gain" index="0x5002" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="Nm/rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Speed pi proportional gain</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedPiPropGain" />
+      <defaultPU>0.0001</defaultPU>
+   </param>
+   <param name="speedPiIntegGain" symbolName="speedPiIntegGainSamplingTime" displayName="Speed pi integral gain" index="0x5003" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="Nm/rpms" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Speed pi integral gain</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedPiIntegGain" />
+      <defaultPU>0.001</defaultPU>
+   </param>
+   <param name="refTorqueUpperLimit" symbolName="refTorqueUpperLimitQ15" displayName="Reference torque upper limit" index="0x5004" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Nm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Sets the upper limit of the speed PI controller.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setRefTorqueUpperLimit" />
+      <defaultPU>0.064</defaultPU>
+   </param>
+   <param name="refTorqueLowerLimit" symbolName="refTorqueLowerLimitQ15" displayName="Reference torque lower limit" index="0x5005" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Nm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Sets the lower limit of the speed PI controller.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setRefTorqueLowerLimit" />
+      <defaultPU>-0.064</defaultPU>
+   </param>
+   <param name="refSpeedUpperLimit" symbolName="refSpeedUpperLimitQ15" displayName="Reference speed upper limit" index="0x5006" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Reference speed upper limitation</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getRefSpeedUpperLimit" setValueDU="Ifx_MS_SimpleAsFOC_setRefSpeedUpperLimit" />
+      <defaultPU>6999</defaultPU>
+   </param>
+   <param name="refSpeedLowerLimit" symbolName="refSpeedLowerLimitQ15" displayName="Reference speed lower limit" index="0x5007" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Reference speed lower limitation</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getRefSpeedLowerLimit" setValueDU="Ifx_MS_SimpleAsFOC_setRefSpeedLowerLimit" />
+      <defaultPU>-7000</defaultPU>
+   </param>
+   <param name="minimumSpeedThreshold" symbolName="minimumSpeedThresholdQ15" displayName="Standby transition speed threshold" index="0x5008" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="2" generatePattern="paramInStruct">
+      <description>Speed threshold for transition from ramp down to standby</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="speedRampUpRateOpenLoop" symbolName="speedRampUpRateOpenLoopQ30" displayName="Open loop speed ramp up rate" index="0x5009" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="rpm/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the ramp up rate of the acceleration limiter when the control is
+         in open loop</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getSpeedRampUpRateOpenLoop" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedRampUpRateOpenLoop" />
+      <defaultPU>5000</defaultPU>
+   </param>
+   <param name="speedRampDownRateOpenLoop" symbolName="speedRampDownRateOpenLoopQ30" displayName="Open loop speed ramp down rate" index="0x500A" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="rpm/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the ramp down rate of the acceleration limiter when the control
+         is in open loop</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getSpeedRampDownRateOpenLoop" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedRampDownRateOpenLoop" />
+      <defaultPU>5000</defaultPU>
+   </param>
+   <param name="speedRampUpRateClosedLoop" symbolName="speedRampUpRateClosedLoopQ30" displayName="Closed loop speed ramp up rate" index="0x500B" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="rpm/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the ramp up rate of the acceleration limiter when the control is
+         in closed loop</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getSpeedRampUpRateClosedLoop" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedRampUpRateClosedLoop" />
+      <defaultPU>5000</defaultPU>
+   </param>
+   <param name="speedRampDownRateClosedLoop" symbolName="speedRampDownRateClosedLoopQ30" displayName="Closed loop speed ramp down rate" index="0x500C" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="rpm/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the ramp down rate of the acceleration limiter when the control
+         is in closed loop</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getSpeedRampDownRateClosedLoop" setValueDU="Ifx_MS_SimpleAsFOC_setSpeedRampDownRateClosedLoop" />
+      <defaultPU>5000</defaultPU>
+   </param>
+   <param name="qCurrentAtTransition" symbolName="qCurrentAtTransitionQ15" displayName="Quadrature current at transition" index="0x500D" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the Quadrature current at transition. Used in
+         direct transition mode.</description>
+      <targetEvent getValueDU="Ifx_MS_SimpleAsFOC_getQCurrentAtTransition" setValueDU="Ifx_MS_SimpleAsFOC_setQCurrentAtTransition" />
+      <defaultPU>1.0</defaultPU>
+   </param>
+   <param name="transitionSpeedUp" symbolName="transitionSpeedUpQ15" displayName="Transition speed up in rpm" index="0x5011" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the transition speed up.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setTransitionSpeedUp" />
+      <defaultPU>800</defaultPU>
+   </param>
+   <param name="transitionSpeedDown" symbolName="transitionSpeedDownQ15" displayName="Transition speed down in rpm" index="0x5012" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>This configures the transition speed down.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MS_SimpleAsFOC_setTransitionSpeedDown" />
+      <defaultPU>800</defaultPU>
+   </param>
+   <param name="initStartupCurrent" symbolName="initStartupCurrentQ15" displayName="Initial start-up current" index="0x5016" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="2" generatePattern="paramInStruct">
+      <description>Initial Start-up current in A. Value must be &lt;=
+         startup_current</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.2</defaultPU>
+   </param>
+   <!-- Static parameters (XSDv3 dataObjectType=CONF, dynamicDataObject=false) -->
+   <param name="baseVoltage" symbolName="CFG_BASE_VOLTAGE_V" displayName="Base voltage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base voltage for Q15 normalization of voltage related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>24</defaultPU>
+      <setAndHide>
+         <!-- <refId>Ifx_MDA.CurrentWaveAnalysis_F16.baseVoltage</refId> -->
+         <refId>Ifx_MDA.FocController_F16.baseVoltage</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseVoltage</refId>
+         <refId>Ifx_MHA.DriverGroup_F16.baseVoltage</refId>
+         <!-- <refId>Ifx_MDA.VToFController_F16.baseVoltage</refId> -->
+         <refId>Ifx_MDA.FluxEstimator_F16.baseVoltage</refId>
+      </setAndHide>
+   </param>
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5</defaultPU>
+      <setAndHide>
+         <!-- <refId>Ifx_MDA.CurrentWaveAnalysis_F16.baseCurrent</refId> -->
+         <refId>Ifx_MDA.FocController_F16.baseCurrent</refId>
+         <refId>Ifx_MDA.IToFController_F16.baseCurrent</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseCurrent</refId>
+         <refId>PowerLimitation.baseCurrent</refId>
+         <refId>Ifx_MHA.DriverGroup_F16.baseCurrent</refId>
+      </setAndHide>
+   </param>
+   <param name="baseMechSpeed" symbolName="CFG_BASE_MECH_SPEED_RPM" displayName="Base mechanical speed" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base mechanical speed for Q15 normalization of mechanical speed related
+         parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>7000</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MHA.DriverGroup_F16.baseMechSpeed</refId>
+         <!-- <refId>Ifx_MHA.CurrentWaveAnalysis_F16.baseMechSpeed</refId> -->
+      </setAndHide>
+   </param>
+   <param name="baseResistance" symbolName="CFG_BASE_RESISTANCE_OHM" displayName="Base resistance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="Ohm" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base resistance for Q15 normalization of resistance related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4.8</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FluxEstimator_F16.baseResistance</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseResistance</refId>
+         <refId>PowerLimitation.baseResistance</refId>
+      </setAndHide>
+   </param>
+   <param name="baseInductance" symbolName="CFG_BASE_INDUCTANCE_MH" displayName="Base inductance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base inductance for Q15 normalization of inductance related parameters. Is
+         calculated = base_voltage*base_time*base_current^-1</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.6371</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FluxEstimator_F16.baseInductance</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseInductance</refId>
+         <refId>Ifx_MDA.FocController_F16.baseInductance</refId>
+      </setAndHide>
+   </param>
+   <param name="baseFlux" symbolName="CFG_BASE_FLUX_MWB" displayName="Base flux" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base flux for Q15 normalization of flux related parameters. Is
+         calculated =  self.base_voltage * self.base_time</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>8.1855</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseFlux</refId>
+         <refId>Ifx_MDA.DriverGroup_F16.baseFlux</refId>
+         <refId>Ifx_MDA.FluxEstimator_F16.baseFlux</refId>
+         <refId>Ifx_MDA.FocController_F16.baseFlux</refId>
+      </setAndHide>
+   </param>
+   <param name="baseMechTorque" symbolName="CFG_BASE_MECH_TORQUE_NM" displayName="Base mechanical torque" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="Nm" accessMode="readOnly" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base mechanical torque</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.29</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.RefCurrentGen_F16.baseMechTorque</refId>
+      </setAndHide>
+   </param>
+   <param name="baseElecSpeed" symbolName="CFG_BASE_ELEC_SPEED_RADPS" displayName="Base electrical speed" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rad/s" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base electrical speed for Q15 normalization of electrical speed related
+         parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1675</defaultPU>
+      <setAndHide>
+         <refId>Ifx_Math.AdvancedMath_F16.baseElecSpeed</refId>
+         <!-- <refId>Ifx_MDA.CurrentWaveAnalysis_F16.baseElecSpeed</refId> -->
+         <refId>Ifx_MDA.IToFController_F16.baseElecSpeed</refId>
+         <refId>Ifx_MDA.SpeedEstimator_F16.baseSpeed</refId>
+         <!-- <refId>Ifx_MDA.VToFController_F16.baseElecSpeed</refId> -->
+         <refId>Ifx_MHA.DriverGroup_F16.baseElecSpeed</refId>
+      </setAndHide>
+   </param>
+   <param name="baseTime" symbolName="CFG_BASE_TIME_MS" displayName="Base time" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="ms" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base time is used for normalization of samplingTime_us. Is calculated =
+         floor(2^30*2*pi/base_elec_speed)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.597</defaultPU>
+   </param>
+   <param name="basePower" symbolName="CFG_BASE_POWER_W" displayName="Base power" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="W" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Base power for Q15 normalization of power related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>120</defaultPU>
+   </param>
+   <param name="fSys" symbolName="CFG_F_SYS_MHZ" displayName="Peripheral clock frequency" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="MHz" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>This is the peripheral clock frequency. The value is used from
+         IFX_MHA_DRIVERGROUP_F16_CFG.PWM_CLOCK_FREQ_MHZ</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>40</defaultPU>
+   </param>
+   <param name="phaseRes" symbolName="CFG_PHASE_RES_OHM" displayName="Phase resistance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Ohm" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="none">
+      <description>Phase resistance. Default uses MOTIX MotorBench Motor: Nanotec DB42S03</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.750</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FluxEstimator_F16.phaseRes</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.phaseRes</refId>
+         <refId>PowerLimitation.phaseRes</refId>
+      </setAndHide>
+   </param>
+   <param name="directPhaseInd" symbolName="CFG_DIRECT_PHASE_IND_MH" displayName="Direct phase inductance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="none">
+      <description>Motor D-Axis Inductance / Direct phase inductance. Default uses MOTIX MotorBench Motor: Nanotec DB42S03</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.05</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.RefCurrentGen_F16.directPhaseInd</refId>
+         <refId>Ifx_MDA.FocController_F16.dInductance</refId>
+      </setAndHide>
+   </param>
+   <param name="quadraturePhaseInd" symbolName="CFG_QUADRATURE_PHASE_IND_MH" displayName="Quadrature phase inductance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="none">
+      <description>Motor Q-Axis inductance / Quadrature phase inductance. Default uses MOTIX MotorBench Motor: Nanotec DB42S03</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.05</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FluxEstimator_F16.phaseInd</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.quadraturePhaseInd</refId>
+         <refId>Ifx_MDA.FocController_F16.qInductance</refId>
+      </setAndHide>
+   </param>
+   <param name="averageInductance" symbolName="CFG_AVERAGE_INDUCTANCE_MH" displayName="Average inductance (Ls)" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Average inductance (Ls)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.05</defaultPU>
+   </param>
+   <param name="permanentMagnetFlux" symbolName="CFG_PERMANENT_MAGNET_FLUX_MWB" displayName="Permanent-magnet flux linkage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="none">
+      <description>Permanent-magnet flux linkage</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5.3</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.RefCurrentGen_F16.permanentMagnetFlux</refId>
+         <refId>Ifx_MHA.DriverGroup_F16.permanentMagnetFlux</refId>
+         <refId>Ifx_MDA.FocController_F16.pmFlux</refId>
+      </setAndHide>
+   </param>
+   <param name="polePairs" symbolName="CFG_POLE_PAIRS" displayName="Pole pairs" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="none">
+      <description>Pole pairs</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.RefCurrentGen_F16.polePairs</refId>
+         <!-- <refId>Ifx_MDA.CurrentWaveAnalysis_F16.polePairs</refId> -->
+      </setAndHide>
+   </param>
+   <param name="frequency" symbolName="CFG_FREQUENCY_KHZ" displayName="PWM switching frequency" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="kHz" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>PWM frequency in kHz</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>20</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MHA.DriverGroup_F16.frequency</refId>
+         <refId>Modulator.pwmFrequency</refId>
+      </setAndHide>
+   </param>
+   <param name="currentLoopFactor" symbolName="CFG_CURRENT_LOOP_FACTOR" displayName="Current loop factor" dynamicConfig="false" staticConfig="true" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Factor between PWM timebase and fast timebase. Current control loop is executed
+         in fast timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MHA.DriverGroup_F16.currentLoopFactor</refId>
+      </setAndHide>
+   </param>
+   <param name="currentLoopFrequency" symbolName="CFG_CURRENT_LOOP_FREQUENCY_HZ" displayName="Current loop frequency" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="Hz" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Frequency of the current loop / fast timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>6666</defaultPU>
+   </param>
+   <param name="currentLoopPeriod" symbolName="CFG_CURRENT_LOOP_PERIOD_US" displayName="Current loop period" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Period of the current loop / fast timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>150</defaultPU>
+      <setAndHide>
+         <refId>Ifx_Math.AdvancedMath_F16.currentLoopPeriod</refId>
+      </setAndHide>
+   </param>
+   <param name="speedLoopFactor" symbolName="CFG_SPEED_LOOP_FACTOR" displayName="Speed loop factor" dynamicConfig="false" staticConfig="true" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="none">
+      <description>Factor between fast timebase and mid timebase. Speed control loop is executed in
+         mid timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>40</defaultPU>
+   </param>
+   <param name="speedLoopFrequency" symbolName="CFG_SPEED_LOOP_FREQUENCY_HZ" displayName="Speed loop frequency" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="Hz" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Frequency of the speed control loop / mid timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>666</defaultPU>
+   </param>
+   <param name="speedLoopPeriod" symbolName="CFG_SPEED_LOOP_PERIOD_US" displayName="Speed loop period" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Period of the speed control loop / mid timebase.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1500</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MHA.DriverGroup_F16.speedLoopPeriod</refId>
+         <refId>Ifx_MDA.RefCurrentGen_F16.samplingTime</refId>
+         <refId>Ifx_MDA.SpeedEstimator_F16.samplingTime</refId>
+      </setAndHide>
+   </param>
+   <param name="samplingTime" symbolName="CFG_SAMPLING_TIME_US" displayName="Sampling time" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Sampling time</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>150</defaultPU>
+      <setAndHide>
+         <!-- <refId>Ifx_MDA.CurrentWaveAnalysis_F16.samplingTime</refId> -->
+         <refId>Ifx_MDA.FluxEstimator_F16.samplingTime</refId>
+         <refId>Ifx_MDA.FocController_F16.samplingTime</refId>
+         <refId>Ifx_MDA.IToFController_F16.samplingTime</refId>
+         <!-- <refId>Ifx_MDA.VToFController_F16.samplingTime</refId> -->
+      </setAndHide>
+   </param>
+   <param name="deadTime" symbolName="CFG_DEADTIME" displayName="Dead time" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="2" generatePattern="none">
+      <description>This configures the value of the HighSide-LowSide switching dead-time</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.5</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MHA.DriverGroup_F16.deadTime</refId>
+      </setAndHide>
+   </param>
+   <param name="currctrlAdjustmFactor" symbolName="CFG_CURRCTRL_ADJUSTM_FACTOR" displayName="Current control adjustment factor" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="none">
+      <description>Current control adjustment factor used to tune current PI controllers.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.2</defaultPU>
+   </param>
+   <param name="currPiPropGain" symbolName="CFG_CURR_PI_PROPGAIN" displayName="Current pi proportional gain" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V/A" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Kp = (currctrl_adjustm_factor * L * Fs/ 4)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.4</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FocController_F16.propGain</refId>
+      </setAndHide>
+   </param>
+   <param name="currPiIntegGain" symbolName="CFG_CURR_PI_INTEGGAIN" displayName="Current pi integral gain" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="V/As" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>[INTERNAL]Ki = (currctrl_adjustm_factor * R * Fs/ 4)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1000</defaultPU>
+      <setAndHide>
+         <refId>Ifx_MDA.FocController_F16.integGain</refId>
+      </setAndHide>
+   </param>
+   <param name="syncDelayCompensationFactor" symbolName="CFG_SYNC_DELAY_COMPENSATION_FACTOR" displayName="Syncronization delay compensation factor" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine" visible="false">
+      <description>Factor to compensate for the synchronization delay applied to the voltage input of the flux estimator </description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>150</defaultPU>
+   </param>
+   <!-- Monitoring outputs (XSDv3 dataObjectType=MON_OUT, dynamicDataObject=true) -->
+   <!-- PDO outputs (XSDv3 dataObjectType=PDO_OUT, dynamicDataObject=true) -->
+   <param name="estimatedSpeed" symbolName="estimatedSpeed" displayName="Estimated speed" index="0x5023" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the estimated speed.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="dCurrent" symbolName="currentsDQ.real" displayName="D current" index="0x5024" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the D current value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="qCurrent" symbolName="currentsDQ.imag" displayName="Q current" index="0x5025" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the Q current value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="referenceTorque" symbolName="referenceTorque" displayName="Reference torque" index="0x5026" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Nm" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the reference torque value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="dcInputVoltage" symbolName="dcLinkVoltageQ15" displayName="DC input voltage" index="0x5028" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="V" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the DC input voltage value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="dcInputCurrent" symbolName="dcInputCurrent" displayName="DC input current" index="0x5027" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output shows the DC input current value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+
+</component>

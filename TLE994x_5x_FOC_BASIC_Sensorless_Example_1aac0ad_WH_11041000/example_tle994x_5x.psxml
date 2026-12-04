@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project xsdVersion="2.0" name="example_project" version="2.0.0" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="parameter_exchange_formats/project_specification.xsd">
+    <functionalGroup name="Motorcontrol">
+        <componentInstance sourceName="FocExampleControlInput">
+            <instanceItem name="g_focExampleControlInputParam" />
+        </componentInstance>
+        <componentInstance sourceName="ErrorCollect">
+            <instanceItem name="g_errorCollectParam" selfInstName="g_errorCollection" />
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MS.SimpleAsFOC">
+            <instanceItem name="g_focParam" selfInstName="g_foc">
+                <valuePU paramName="averageInductance">0.05</valuePU>
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseElecSpeed">2094</valuePU>
+                <valuePU paramName="baseFlux">11.4612</valuePU>
+                <valuePU paramName="baseInductance">0.9551</valuePU>
+                <valuePU paramName="baseMechSpeed">4000</valuePU>
+                <valuePU paramName="baseMechTorque">1.0313</valuePU>
+                <valuePU paramName="basePower">432</valuePU>
+                <valuePU paramName="baseResistance">2</valuePU>
+                <valuePU paramName="baseTime">0.4776</valuePU>
+                <valuePU paramName="currPiIntegGain">1575</valuePU>
+                <valuePU paramName="currPiPropGain">0.225</valuePU>
+                <valuePU paramName="currctrlAdjustmFactor">0.9</valuePU>
+                <valuePU paramName="currentLoopFrequency">20000</valuePU>
+                <valuePU paramName="currentLoopPeriod">50</valuePU>
+                <valuePU paramName="directPhaseInd">0.05</valuePU>
+                <valuePU paramName="permanentMagnetFlux">1.1701</valuePU>
+                <valuePU paramName="phaseRes">0.351</valuePU>
+                <valuePU paramName="polePairs">5</valuePU>
+                <valuePU paramName="qCurrentAtTransition">2</valuePU>
+                <valuePU paramName="quadraturePhaseInd">0.05</valuePU>
+                <valuePU paramName="refSpeedLowerLimit">-4000</valuePU>
+                <valuePU paramName="refSpeedUpperLimit">3999</valuePU>
+                <valuePU paramName="refTorqueLowerLimit">-1</valuePU>
+                <valuePU paramName="refTorqueUpperLimit">1</valuePU>
+                <valuePU paramName="samplingTime">50</valuePU>
+                <valuePU paramName="speedLoopFrequency">500</valuePU>
+                <valuePU paramName="speedLoopPeriod">2000</valuePU>
+                <valuePU paramName="speedRampDownRateClosedLoop">500</valuePU>
+                <valuePU paramName="speedRampDownRateOpenLoop">100</valuePU>
+                <valuePU paramName="speedRampUpRateClosedLoop">500</valuePU>
+                <valuePU paramName="speedRampUpRateOpenLoop">100</valuePU>
+                <valuePU paramName="startUpCurrent">2</valuePU>
+                <valuePU paramName="syncDelayCompensationFactor">0</valuePU>
+                <valuePU paramName="transitionSpeedDown">500</valuePU>
+                <valuePU paramName="transitionSpeedUp">500</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Modulator">
+            <instanceItem name="g_modulatorParam" selfInstName="g_foc.modulator">
+                <valuePU paramName="distanceSecondMeasurement">1</valuePU>
+                <valuePU paramName="measurementWindow">2</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MDA.FluxEstimator_F16">
+            <instanceItem name="g_fluxEstimatorParam" selfInstName="g_foc.fluxEstimator">
+                <valuePU paramName="baseFlux">11.4613</valuePU>
+                <valuePU paramName="baseInductance">0.9551</valuePU>
+                <valuePU paramName="baseResistance">2</valuePU>
+                <valuePU paramName="phaseInd">0.05</valuePU>
+                <valuePU paramName="phaseRes">0.35</valuePU>
+                <valuePU paramName="samplingTime">50</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MDA.SpeedEstimator_F16">
+            <instanceItem name="g_speedEstimatorParam" selfInstName="g_foc.speedEstimator">
+                <valuePU paramName="angleGain">1000</valuePU>
+                <valuePU paramName="baseSpeed">2094</valuePU>
+                <valuePU paramName="samplingTime">2000</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MDA.FocController_F16">
+            <instanceItem name="g_focControllerParam" selfInstName="g_foc.focController">
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseFlux">11.4612</valuePU>
+                <valuePU paramName="baseInductance">0.9551</valuePU>
+                <valuePU paramName="dInductance">0.05</valuePU>
+                <valuePU paramName="integGain">1575</valuePU>
+                <valuePU paramName="pmFlux">1.1701</valuePU>
+                <valuePU paramName="propGain">0.225</valuePU>
+                <valuePU paramName="qInductance">0.05</valuePU>
+                <valuePU paramName="samplingTime">50</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MDA.IToFController_F16">
+            <instanceItem name="g_iToFParam" selfInstName="g_foc.iToF">
+                <valuePU paramName="angleIncrement">273</valuePU>
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseElecSpeed">2094</valuePU>
+                <valuePU paramName="samplingTime">50</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MDA.RefCurrentGen_F16">
+            <instanceItem name="g_refCurrentGenParam" selfInstName="g_foc.refCurrentGen">
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseFlux">11.4613</valuePU>
+                <valuePU paramName="baseInductance">0.9551</valuePU>
+                <valuePU paramName="baseMechTorque">1.0313</valuePU>
+                <valuePU paramName="baseResistance">2</valuePU>
+                <valuePU paramName="directPhaseInd">0.05</valuePU>
+                <valuePU paramName="maxCurrentAmplitude">8</valuePU>
+                <valuePU paramName="minFluxFieldWeakening">0.57</valuePU>
+                <valuePU paramName="minFluxMtpa">1.17</valuePU>
+                <valuePU paramName="permanentMagnetFlux">1.1701</valuePU>
+                <valuePU paramName="phaseRes">0.35</valuePU>
+                <valuePU paramName="polePairs">5</valuePU>
+                <valuePU paramName="quadraturePhaseInd">0.05</valuePU>
+                <valuePU paramName="samplingTime">2000</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="PowerLimitation">
+            <instanceItem name="g_powerLimitationParam" selfInstName="g_foc.powerLimitation">
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseResistance">2</valuePU>
+                <valuePU paramName="phaseRes">0.35</valuePU>
+                <valuePU paramName="recCurrentLimit">8</valuePU>
+                <valuePU paramName="supplyCurrentLimit">8</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MHA.DriverGroup_F16">
+            <instanceItem name="g_driverGroupParam">
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="baseElecSpeed">2094</valuePU>
+                <valuePU paramName="baseFlux">11.4612</valuePU>
+                <valuePU paramName="baseMechSpeed">4000</valuePU>
+                <valuePU paramName="currentLoopFactor">1</valuePU>
+                <valuePU paramName="currentLoopPeriod">50</valuePU>
+                <valuePU paramName="deadTime">0.5</valuePU>
+                <valuePU paramName="permanentMagnetFlux">1.1701</valuePU>
+                <valuePU paramName="speedLoopPeriod">2000</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MHA.BridgeDrv_F16_TLE994x_5x">
+            <instanceItem name="g_bridgeDrvParam">
+                <valuePU paramName="executionPeriod">2000</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MHA.MeasurementADC_F16_TLE994x_5x">
+            <instanceItem name="g_measurementADCParam">
+                <valuePU paramName="baseCurrent">12</valuePU>
+                <valuePU paramName="currentGainQ11_3">24424</valuePU>
+                <valuePU paramName="currentGainQ20_65">26731</valuePU>
+                <valuePU paramName="currentGainQ25_1">21992</valuePU>
+                <valuePU paramName="currentGainQ35_1">31453</valuePU>
+                <valuePU paramName="currentGainQ50_1">22035</valuePU>
+                <valuePU paramName="currentGainShift11_3">11</valuePU>
+                <valuePU paramName="currentGainShift14_65">11</valuePU>
+                <valuePU paramName="currentGainShift20_65">12</valuePU>
+                <valuePU paramName="currentGainShift25_1">12</valuePU>
+                <valuePU paramName="currentGainShift35_1">13</valuePU>
+                <valuePU paramName="currentGainShift50_1">13</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_MHA.PatternGen_F16_TLE994x_5x">
+            <instanceItem name="g_patternGenParam">
+                <valuePU paramName="currentLoopFactor">1</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_Math.BEMFADC_F16">
+            <instanceItem name="g_bemfAdcParam">
+                <valuePU paramName="baseElecSpeed">2094</valuePU>
+                <valuePU paramName="baseMechSpeed">4000</valuePU>
+                <valuePU paramName="bemfAmplitudeStall">0</valuePU>
+                <valuePU paramName="reciprocalOfDeltaTimeForInitSpeedCalc">0</valuePU>
+                <valuePU paramName="samplingTime">50</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_Math.AdvancedMath_F16">
+            <instanceItem name="g_advancedMathParam">
+                <valuePU paramName="baseElecSpeed">2094</valuePU>
+                <valuePU paramName="currentLoopPeriod">50</valuePU>
+                <valuePU paramName="pllDelayLength">16</valuePU>
+            </instanceItem>
+        </componentInstance>
+        <componentInstance sourceName="Ifx_Math.MotorControlMath_F16">
+            <instanceItem name="g_motorcontrolMathParam" />
+        </componentInstance>
+        <componentInstance sourceName="Ifx_Math.Trigonometric_F16">
+            <instanceItem name="g_trigonometricMathParam" />
+        </componentInstance>
+        <componentInstance sourceName="Ifx_FHA.TbStreaming">
+            <instanceItem name="g_tbStreamingParam" />
+        </componentInstance>
+    </functionalGroup>
+    <parameterSpace name="MExT_Motor">
+        <instanceRef>g_focExampleControlInputParam</instanceRef>
+        <instanceRef>g_errorCollectParam</instanceRef>
+        <instanceRef>g_focParam</instanceRef>
+        <instanceRef>g_modulatorParam</instanceRef>
+        <instanceRef>g_fluxEstimatorParam</instanceRef>
+        <instanceRef>g_speedEstimatorParam</instanceRef>
+        <instanceRef>g_focControllerParam</instanceRef>
+        <instanceRef>g_iToFParam</instanceRef>
+        <instanceRef>g_refCurrentGenParam</instanceRef>
+        <instanceRef>g_powerLimitationParam</instanceRef>
+        <instanceRef>g_driverGroupParam</instanceRef>
+        <instanceRef>g_bridgeDrvParam</instanceRef>
+        <instanceRef>g_measurementADCParam</instanceRef>
+        <instanceRef>g_patternGenParam</instanceRef>
+        <instanceRef>g_bemfAdcParam</instanceRef>
+        <instanceRef>g_advancedMathParam</instanceRef>
+        <instanceRef>g_motorcontrolMathParam</instanceRef>
+        <instanceRef>g_trigonometricMathParam</instanceRef>
+    </parameterSpace>
+    <dependencies>
+        <item>.</item>
+        <item>${MSD_SHARED_LIB}/ifx_motorcontrol_v1</item>
+        <item>${MSD_SHARED_LIB}/ifx_hw_support_tle994x_5x_v1</item>
+        <item>${MSD_SHARED_LIB}/ifx_common_v1</item>
+    </dependencies>
+    <cfgOutputFolder>${MSD_BUILD_DIR}</cfgOutputFolder>
+    <generationInfo pxmlPath="cfg/parameterDictionary.pxml">
+        <ui variableRoleMapPath="${MSD_BUILD_DIR}/v2_x_x.variablerolemap.xml" />
+    </generationInfo>
+</project>

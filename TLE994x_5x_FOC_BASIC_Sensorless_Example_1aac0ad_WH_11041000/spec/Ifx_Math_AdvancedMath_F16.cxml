@@ -1,0 +1,225 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="AdvancedMath_F16" displayName="AdvancedMath" library="Ifx_Math" includes="" multiInstance="true" compVersion="1.3.0" libraryVersion="1.3.0">
+   <!-- PI controller -->
+   <param name="piDisc" symbolName="CFG_PI_DISC" dynamicConfig="false" staticConfig="true" displayName="PI controllers discretization method" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>PI controllers discretization method</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultDU>0</defaultDU>
+      <defaultPU>0</defaultPU>
+      <enumEntry name="Trapezoidal" value="0"/>
+      <enumEntry name="Backward Euler" value="1"/>
+      <enumEntry name="Forward Euler" value="2"/>
+   </param>
+   <param name="piAntiWind" symbolName="CFG_PI_ANTI_WIND" dynamicConfig="false" staticConfig="true" displayName="PI controllers anti-windup method" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>PI controllers anti-windup method</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultDU>1</defaultDU>
+      <defaultPU>1</defaultPU>
+      <enumEntry name="No Antiwindup" value="0"/>
+      <enumEntry name="Clamp" value="1"/>
+      <enumEntry name="Back Calculation" value="2"/>
+   </param>
+
+   <param name="antiWindupGainSamplingTime" symbolName="antiWindupGainSamplingTime" displayName="Anti-windup gain multiplier for sampling time" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Configuration of the anti-windup gain which is multiplied by sampling time value of the PI controller.</description>
+      <targetEvent getValueDU="Ifx_Math_Pi_F16_getAntiWindupGainSamplingTime" setValueDU="Ifx_Math_Pi_F16_setAntiWindupGainSamplingTime" />
+      <defaultPU>1</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767.0</maxPU>
+   </param>
+
+   <param name="integGainSamplingTime" symbolName="integGainSamplingTime" displayName="Integral gain multiplier for sampling time" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Configuration of the integral gain which is multiplied by sampling time value of the PI controller.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_Math_Pi_F16_setIntegGainSamplingTime" />
+      <defaultPU>1</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767.0</maxPU>
+   </param>
+
+   <param name="lowerLimit" symbolName="p_lowerLimit" displayName="Minimum of the output for the the PI controller" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Minimum of the output for the the PI controller</description>
+      <targetEvent getValueDU="Ifx_Math_Pi_F16_getLowerLimit" setValueDU="Ifx_Math_Pi_F16_setLowerLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="upperLimit" symbolName="p_upperLimit" displayName="Maximum of the output for the the PI controller" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Maximum of the output for the the PI controller</description>
+      <targetEvent getValueDU="Ifx_Math_Pi_F16_getUpperLimit" setValueDU="Ifx_Math_Pi_F16_setUpperLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="propGain" symbolName="p_propGain" displayName="Proportional gain for the the PI controller" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Proportional gain for the the PI controller</description>
+      <targetEvent getValueDU="Ifx_Math_Pi_F16_getPropGain" setValueDU="Ifx_Math_Pi_F16_setPropGain" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767.0</minPU>
+      <maxPU>32767.0</maxPU>
+   </param>
+
+   <!-- Phase Locked Loop (PLL) -->
+   <param name="pllDelayLength" symbolName="CFG_PLL_DELAY_LENGTH" dynamicConfig="false" staticConfig="true" displayName="PLL delay length" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>PLL delay length</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultDU>4</defaultDU>
+      <defaultPU>4</defaultPU>
+   </param>
+
+   <param name="propGain" symbolName="p_propGain" displayName="PLL proportional gain" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Configuration of the PLL filter's proportional gain</description>
+      <targetEvent getValueDU="Ifx_Math_PLL_F16_getPropGain" setValueDU="Ifx_Math_PLL_F16_setPropGain" />
+      <defaultPU>200</defaultPU>
+      <minPU>-32767.0</minPU>
+      <maxPU>32767.0</maxPU>
+   </param>
+
+   <param name="samplingTime" symbolName="p_samplingTime_us" displayName="Sampling time" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Sampling time of the PLL filter</description>
+      <targetEvent getValueDU="Ifx_Math_PLL_F16_getSamplingTime_us" setValueDU="Ifx_Math_PLL_F16_setSamplingTime_us" />
+      <defaultPU>150</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>4294967295</maxPU>
+   </param>
+
+   <param name="currentLoopPeriod" symbolName="CFG_CURRENT_LOOP_PERIOD_US" displayName="Current loop period" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description />
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultDU>150</defaultDU>
+      <defaultPU>150</defaultPU>
+      <minDU>1</minDU>
+      <maxDU>65535</maxDU>
+      <minPU>1</minPU>
+      <maxPU>65535</maxPU>
+   </param>
+
+   <param name="baseElecSpeed" symbolName="CFG_BASE_ELEC_SPEED_RADPS" displayName="Base electrical speed" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rad/s" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base electrical speed for Q15 normalization of electrical speed related
+         parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1675</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>65535</maxPU>
+   </param>
+
+   <!-- Rate Limit -->
+   <param name="downRate" symbolName="p_downRate" displayName="Down rate of the RateLimit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Configuration of the down rate for the RateLimit</description>
+      <targetEvent getValueDU="Ifx_Math_RateLimit_F16_getDownRate" setValueDU="Ifx_Math_RateLimit_F16_setDownRate" />
+      <defaultPU>0</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="upRate" symbolName="p_upRate" displayName="Up rate of the RateLimit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Configuration of the up rate for the RateLimit</description>
+      <targetEvent getValueDU="Ifx_Math_RateLimit_F16_getUpRate" setValueDU="Ifx_Math_RateLimit_F16_setUpRate" />
+      <defaultPU>0</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <!-- Debouncing -->
+   <param name="maxCount" symbolName="maxCount" displayName="Maximum counter for debouncing" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Maximum counter for debouncing</description>
+      <targetEvent getValueDU="Ifx_Math_Debouncing_getMaxDebouncingCounter" setValueDU="Ifx_Math_Debouncing_setMaxDebouncingCounter" />
+      <defaultPU>5</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>4294967295</maxPU>
+   </param>
+
+   <!-- Exponential Smooting -->
+   <param name="alpha" symbolName="alpha" displayName="Exponential smoothing factor alpha" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="3" step="0.001" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Smoothing factor
+      Alpha must be between 0 and 1. A value of 1 means no smoothing, a value of 0 means no change in the
+      estimate.
+      The formula for smoothing is:
+
+        s_t = alpha*x_t + (1-alpha)*s_t-1
+
+      where s_t is the smoothed estimate at time t, x_t is the current value at time t and s_t-1 is the
+      previous smoothed estimate.
+      </description>
+      <targetEvent getValueDU="Ifx_Math_ExponentialSmoothing_F16_getAlpha" setValueDU="Ifx_Math_ExponentialSmoothing_F16_setAlpha" />
+      <defaultPU>0.9</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1.0</maxPU>
+      <minDU>0</minDU>
+      <maxDU>32767</maxDU>
+   </param>
+
+   <!-- First order low-pass (LowPass1st) -->
+   <param name="gain" symbolName="p_gainQ14" displayName="Gain of the 1st order low-pass filter" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Gain or the Low Pass 1st</description>
+      <targetEvent getValueDU="Ifx_Math_LowPass1st_F16_getGain" setValueDU="Ifx_Math_LowPass1st_F16_setGain" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767.0</minPU>
+      <maxPU>32767.0</maxPU>
+   </param>
+
+   <param name="samplingTime" symbolName="p_samplingTime_us" displayName="Sampling time of the 1st order low-pass filter" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Sampling time of the 1st order low-pass filter</description>
+      <targetEvent getValueDU="Ifx_Math_LowPass1st_F16_getSamplingTime_us" setValueDU="Ifx_Math_LowPass1st_F16_setSamplingTime_us" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>4294967295</maxPU>
+   </param>
+
+   <param name="timeConstant" symbolName="p_timeConstant_us" displayName="Time constant of the 1st order low-pass filter" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Time constant of the 1st order low-pass filter</description>
+      <targetEvent getValueDU="Ifx_Math_LowPass1st_F16_getTimeConstant_us" setValueDU="Ifx_Math_LowPass1st_F16_setTimeConstant_us" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>4294967295</maxPU>
+   </param>
+
+   <!-- Limit -->
+   <param name="lowerLimit" symbolName="p_lowerLimit" displayName="Lower limit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Lower limit</description>
+      <targetEvent getValueDU="Ifx_Math_Limit_F16_getLowerLimit" setValueDU="Ifx_Math_Limit_F16_setLowerLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="upperLimit" symbolName="p_upperLimit" displayName="Upper limit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Upper limit</description>
+      <targetEvent getValueDU="Ifx_Math_Limit_F16_getUpperLimit" setValueDU="Ifx_Math_Limit_F16_setUpperLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>-32767</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <!-- Acceleration limiter (AccelLimiter) -->
+   <param name="speedStepDownLimit" symbolName="p_speedStepDownLimitQ30" displayName="Deceleration limit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="int32_t" dataTypePU="int32_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Deceleration limit</description>
+      <targetEvent getValueDU="Ifx_Math_AccelLimit_F16_getSpeedStepDownLimit" setValueDU="Ifx_Math_AccelLimit_F16_setSpeedStepDownLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>2147483647</maxPU>
+   </param>
+
+   <param name="speedStepUpLimit" symbolName="p_speedStepUpLimitQ30" displayName="Acceleration limit" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int32_t" dataTypeTU="int32_t" dataTypePU="int32_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Acceleration limit</description>
+      <targetEvent getValueDU="Ifx_Math_AccelLimit_F16_getSpeedStepUpLimit" setValueDU="Ifx_Math_AccelLimit_F16_setSpeedStepUpLimit" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>2147483647</maxPU>
+   </param>
+
+   <!-- Square Root (Sqrt) -->
+   <param name="sqrtTableSize" symbolName="CFG_SQRT_TABLE_SIZE" dynamicConfig="false" staticConfig="true" displayName="Square root table size" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" physicalUnit="bits" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Square root table size. The actual size of the table results in (2^bits)+1.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>10</defaultPU>
+      <minPU>8</minPU>
+      <maxPU>15</maxPU>
+   </param>
+   <param name="sqrtTable" symbolName="sqrtTable" dynamicConfig="false" staticConfig="true" displayName="Square root table" dataTypeDU="int16_t" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Square root table</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+
+</component>

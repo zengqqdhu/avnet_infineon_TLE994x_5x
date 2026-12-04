@@ -1,0 +1,38 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="MotorControlMath_F16" displayName="MotorControlMath" library="Ifx_Math" includes="" multiInstance="true" compVersion="1.3.0" libraryVersion="1.3.0">
+
+   <!-- DqDecoupling -->
+   <param name="inductanceD" symbolName="p_inductanceDQ.real" displayName="Storage for d inductance" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="none">
+      <description>Storage for the d inductance</description>
+      <targetEvent getValueDU="Ifx_Math_DqDecoupling_F16_getInductanceD" setValueDU="Ifx_Math_DqDecoupling_F16_setInductanceD" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="inductanceQ" symbolName="p_inductanceDQ.imag" displayName="Storage for q inductance" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="none">
+      <description>Storage for the q inductance</description>
+      <targetEvent getValueDU="Ifx_Math_DqDecoupling_F16_getInductanceQ" setValueDU="Ifx_Math_DqDecoupling_F16_setInductanceQ" />
+      <defaultPU>1</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <!-- SpeedPreControl -->
+   <param name="frictionConstant" symbolName="p_staticConfiguration.frictionConstant" displayName="Friction constant of the motor" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="none">
+      <description>Friction constant of the motor</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="rotorInertiaOverSamplingTime" symbolName="p_staticConfiguration.rotorInertiaOverSamplingTime" displayName="Rotor inertia over sampling time value" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none" visible="false">
+      <description>Rotor inertia for pre control</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>7.1591</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>214748</maxPU>
+   </param>
+
+</component>

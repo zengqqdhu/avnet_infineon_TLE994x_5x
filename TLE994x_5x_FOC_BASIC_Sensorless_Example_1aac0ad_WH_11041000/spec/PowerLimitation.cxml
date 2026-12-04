@@ -1,0 +1,42 @@
+<?xml version="1.0"?>
+<component xsdVersion="2.0" name="PowerLimitation" displayName="PowerLimitation" multiInstance="true" includes="" compVersion="1.0.0">
+
+   <!-- paramInStruct parameters-->
+   <param name="phaseRes" symbolName="phaseRes" displayName="Phase resistance" index="0x4800" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Ohm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Phase resistance</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.750</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>4.790</maxPU>
+   </param>
+   <param name="supplyCurrentLimit" symbolName="supplyCurrentLimit" displayName="Supply current limit" index="0x4801" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="1" step="0.1" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Supply current limit</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.5</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>10</maxPU>
+   </param>
+   <param name="recCurrentLimit" symbolName="recCurrentLimit" displayName="Recuperation current limit" index="0x4802" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="1" step="0.1" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Recuperation current limit</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.5</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>10</maxPU>
+   </param>
+
+   <!-- base values -->
+   <param name="baseResistance" symbolName="CFG_BASE_RESISTANCE_OHM" displayName="Base resistance" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="Ohm" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base resistance for Q15 normalization of resistance related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4.8</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5</defaultPU>
+      <minPU>0.001</minPU>
+      <maxPU>10000</maxPU>
+   </param>
+</component>

@@ -1,0 +1,189 @@
+<?xml version="1.0"?>
+<component xsdVersion="2.0" name="CurrentWaveAnalysis_F16" displayName="CurrentWaveAnalysis" library="Ifx_MDA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+
+   <!-- configDefine parameters -->
+
+   <param name="samplingTime" symbolName="CFG_SAMPLING_TIME_US" displayName="Sampling time" dynamicConfig="false" staticConfig="true" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Sampling time.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultDU>150</defaultDU>
+      <defaultPU>150</defaultPU>
+      <minDU>1</minDU>
+      <maxDU>65535</maxDU>
+      <minPU>1</minPU>
+      <maxPU>65535</maxPU>
+   </param>
+
+   <!-- paramInStruct parameters-->
+
+   <param name="crossingEventDebounceThreshold" symbolName="crossingEventDebounceThreshold_cycles" displayName="Crossing event debouncing threshold" index="0x7000" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="0" generatePattern="paramInStruct">
+      <description>Threshold used to debounce the crossing event detection. If the threshold is 
+         reached, the crossing event is verified and triggers an internal state transition.
+      </description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getCrossingEventDebounceThreshold" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCrossingEventDebounceThreshold" />
+      <defaultPU>450</defaultPU>
+   </param>
+
+   <param name="syncStatusDebounceThreshold" symbolName="syncStatusDebounceThreshold_cycles" displayName="Sync status event debouncing threshold" index="0x7001" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="0" generatePattern="paramInStruct">
+      <description>Threshold used to debounce the sync status detection. If the threshold is 
+         reached, the sync status is updated accordingly.
+      </description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getSyncStatusDebounceThreshold" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setSyncStatusDebounceThreshold" />
+      <defaultPU>450</defaultPU>
+   </param>
+
+   <param name="minimumSpeed" symbolName="minimumSpeedQ15" displayName="Minimum speed" index="0x700C" dynamicConfig="true" staticConfig="true" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Minimum speed for the Current Wave Analysis to be able to generate valid outputs.</description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getMinimumSpeed" setValueDU="NULL" />
+      <defaultDU>468</defaultDU>
+      <defaultPU>100</defaultPU>
+      <minDU>1</minDU>
+      <maxDU>32767</maxDU>
+      <minPU>1</minPU>
+      <maxPU>7000</maxPU>
+   </param>
+
+   <param name="timeoutCycles" symbolName="timeout_cycles" displayName="Timeout cycles" index="0x7002" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="0" generatePattern="paramInStruct">
+      <description>Timeout in cycles. This value is calculated from a minimum speed in rpm 
+         that the Current Wave Analysis should operate at.
+      </description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getTimeoutCycles" setValueDU="NULL" />
+      <defaultPU>249</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+
+   <param name="currentAmplitudePiLowerLimit" symbolName="currentAmplitudePiLowerLimitQ15" displayName="Current Wave Analysis PI lower limit" index="0x7003" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="%" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" generatePattern="paramInStruct">
+      <description>Current Wave Analysis PI output lower limit.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiLowerLimit" />
+      <defaultPU>2</defaultPU>
+      <minDU>0</minDU>
+      <maxDU>32767</maxDU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="currentAmplitudePiUpperLimit" symbolName="currentAmplitudePiUpperLimitQ15" displayName="Current Wave Analysis PI upper limit" index="0x7004" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="%" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" generatePattern="paramInStruct">
+      <description>Current Wave Analysis PI output upper limit.</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiUpperLimit" />
+      <defaultPU>25</defaultPU>
+      <minDU>0</minDU>
+      <maxDU>32767</maxDU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="currentAmplitudePiPropGain" symbolName="currentAmplitudePiPropGain" displayName="Current Wave Analysis PI proportional gain" index="0x7005" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="V/A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Current Wave Analysis PI proportional gain.</description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getCurrentAmplitudePiPropGain" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiPropGain" />
+      <defaultPU>0.350</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>4.8</maxPU>
+   </param>
+   <param name="currentAmplitudePiIntegGain" symbolName="currentAmplitudePiIntegGainSamplingTime" displayName="Current Wave Analysis PI integral gain" index="0x7006" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="V/As" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Current Wave Analysis PI integral gain.</description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getCurrentAmplitudePiIntegGainSamplingTime" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiIntegGainSamplingTime" />
+      <defaultPU>250</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1048544000</maxPU>
+   </param>
+   <param name="currentAmplitudePiAntiWindupGain" symbolName="currentAmplitudePiAntiWindupGainSamplingTime" displayName="Current Wave Analysis PI anti-windup gain" index="0x7007" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="1/As" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Current Wave Analysis PI anti-windup gain.</description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getCurrentAmplitudePiAntiWindupGainSamplingTime" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiAntiWindupGainSamplingTime" />
+      <defaultPU>1</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1333.3</maxPU>
+   </param>
+
+   <param name="minimumCurrentChange" symbolName="minimumCurrentChangeQ15" displayName="Minimum current change" index="0x7008" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A/s" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="0" generatePattern="paramInStruct">
+      <description>Minimum current change to detect a crossing event. This is used to detect 
+         current drifts. If the analysis value does not change by this  amount, then a 
+         drift event is detected.
+      </description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getMinimumCurrentChange" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setMinimumCurrentChange" />
+      <defaultPU>200</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>33333.33</maxPU>
+   </param>
+
+   <param name="speedSmoothingFactor" symbolName="speedSmoothingFactorQ15" displayName="Speed smoothing factor" index="0x7009" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="0" generatePattern="paramInStruct">
+      <description>Speed smoothing factor. This is used to smooth the speed estimate by 
+         exponential smoothing.
+      </description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getSpeedSmoothingFactor" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setSpeedSmoothingFactor" />
+      <defaultPU>0.6</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>0.999</maxPU>
+   </param>
+
+   <!-- base values -->
+
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5</defaultPU>
+      <minPU>0.001</minPU>
+      <maxPU>10000</maxPU>
+   </param>
+
+   <param name="baseElecSpeed" symbolName="CFG_BASE_ELEC_SPEED_RADPS" displayName="Base electrical speed" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rad/s" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Base electrical speed for Q15 normalization of electrical speed related
+         parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1675</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>65535</maxPU>
+   </param>
+
+   <param name="baseMechSpeed" symbolName="CFG_BASE_MECH_SPEED_RPM" displayName="Base mechanical speed" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base mechanical speed for Q15 normalization of mechanical speed related
+         parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>7000</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>65535</maxPU>
+   </param>
+
+   <param name="baseVoltage" symbolName="CFG_BASE_VOLTAGE_V" displayName="Base voltage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Base voltage for Q15 normalization of voltage related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>24</defaultPU>
+      <minPU>0.001</minPU>
+      <maxPU>10000</maxPU>
+   </param>
+
+   <!-- motor parameters -->
+
+   <param name="polePairs" symbolName="CFG_POLE_PAIRS" displayName="Pole pairs" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" userLevel="0" generatePattern="configDefine">
+      <description>Pole pairs.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>50</maxPU>
+   </param>
+
+   <!-- memberInSelfStruct parameters-->
+
+   <param name="state" symbolName="p_state" displayName="State" index="0x700A" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>State machine state of the Current Wave Analysis.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1</defaultPU>
+      <enumEntry name="init" value="0"/>
+      <enumEntry name="waitForFirstCrossingEvent" value="1"/>
+      <enumEntry name="waitForSecondCrossingEvent" value="2"/>
+   </param>
+
+   <param name="currentAmplitudePiIntegPreviousValue" symbolName="p_currentAmplitudePi.p_integPreviousValue" displayName="Current Wave Analysis PI integrator value" index="0x700B" dynamicConfig="false" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int32_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="V" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>The state of the Current Wave Analysis PI integrator.</description>
+      <targetEvent getValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_getCurrentAmplitudePiIntegPreviousValue" setValueDU="Ifx_MDA_CurrentWaveAnalysis_F16_setCurrentAmplitudePiIntegPreviousValue" />
+      <defaultPU>0</defaultPU>
+   </param>
+
+   <param name="syncStatus" symbolName="p_output.syncStatus" displayName="Sync status" index="0x700D" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>State machine state of the Current Wave Analysis.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1</defaultPU>
+      <enumEntry name="undefined" value="0"/>
+      <enumEntry name="inSync" value="1"/>
+      <enumEntry name="outOfSync" value="2"/>
+   </param>
+
+</component>

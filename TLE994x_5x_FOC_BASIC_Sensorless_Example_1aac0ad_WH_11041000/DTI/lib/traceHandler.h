@@ -1,0 +1,60 @@
+/*
+ * Copyright (c) 2024 Infineon Technologies AG. All Rights Reserved.
+ *
+ * Use of this file is subject to the terms of use agreed between (i) you or the company in which ordinary course of
+ * business you are acting and (ii) Infineon Technologies AG, its affiliates or its licensees. If and as long as no
+ * such terms of use are agreed, use of this file is subject to the Evaluation Software License Agreement distributed
+ * along with this file within the software delivery package.
+ *
+ */
+
+/**
+ * \file traceHandler.h
+ * \brief Trace handler for target interface
+ */
+
+#ifndef _dti_tracehandler_h
+#define _dti_tracehandler_h
+
+/***********************************************************************************************************************
+ * HEADER FILES
+ **********************************************************************************************************************/																				
+#include <stdint.h>
+#include <stdbool.h>
+#include "platform.h"
+#include "dti_conf.h"
+#include "signalHandler_api.h"
+#include "traceHandler_api.h"
+
+/**********************************************************************************************************************
+* ENUMS
+**********************************************************************************************************************/
+
+/**********************************************************************************************************************
+ * DATA STRUCTURES
+ **********************************************************************************************************************/					
+typedef struct 
+{
+	uint8_t service;
+	uint8_t cmd;
+	uint8_t subcmd;
+	union { uint8_t channel; uint8_t event; uint8_t id; uint8_t subblock; uint8_t start; uint8_t clksrc;};
+	union { uint8_t data8[16]; uint16_t data16[8]; uint32_t data32[4]; };
+	uint8_t size;
+} TRCH_buffer_t;
+
+/***********************************************************************************************************************
+* EXTERN DECLARATIONS
+***********************************************************************************************************************/
+extern TRCH_buffer_t TRCH_request_buffer;
+extern TRCH_buffer_t TRCH_response_buffer;
+
+/***********************************************************************************************************************
+ * API Prototypes
+ **********************************************************************************************************************/
+
+/***********************************************************************************************************************
+ * static inline Functions
+ **********************************************************************************************************************/
+
+#endif /* _dti_tracehandler_h */

@@ -1,0 +1,53 @@
+<?xml version="1.0"?>
+<component xsdVersion="2.0" name="FocController_F16" displayName="FocController" library="Ifx_MDA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <param name="propGain" symbolName="propGain" displayName="PI controller proportional gain" index="0x4200" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="V/A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Proportional gain of the PI controller for d current</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MDA_FocController_F16_setPropGain" />
+      <defaultPU>0.350</defaultPU>
+   </param>
+   <param name="integGain" symbolName="integGainSamplingTime" displayName="PI controller integral gain" index="0x4201" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="V/As" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>Integral gain of the PI controller for d current</description>
+      <targetEvent getValueDU="NULL" setValueDU="Ifx_MDA_FocController_F16_setIntegGain" />
+      <defaultPU>250</defaultPU>
+   </param>
+   <param name="dInductance" symbolName="dInductance" displayName="D-axis inductance" index="0x4202" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>D-axis inductance</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1.05</defaultPU>
+   </param>
+   <param name="qInductance" symbolName="qInductance" displayName="Q-axis inductance" index="0x4203" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Q-axis inductance</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1.05</defaultPU>
+   </param>
+   <param name="pmFlux" symbolName="pmFlux" displayName="Permanent-magnet flux linkage" index="0x4204" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Permanent-magnet flux linkage</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>5.3</defaultPU>
+   </param>
+   <param name="baseVoltage" symbolName="CFG_BASE_VOLTAGE_V" displayName="Base voltage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base voltage for Q15 normalization of voltage related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>24</defaultPU>
+   </param>
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5</defaultPU>
+   </param>
+   <param name="baseFlux" symbolName="CFG_BASE_FLUX_mWb" displayName="Base flux" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base flux for Q15 normalization of flux related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>8.1855</defaultPU>
+   </param>
+   <param name="baseInductance" symbolName="CFG_BASE_INDUCTANCE_mH" displayName="Base inductance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base inductance for Q15 normalization of inductance related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.6371</defaultPU>
+   </param>
+   <param name="samplingTime" symbolName="CFG_SAMPLING_TIME_US" displayName="Sampling time" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Foc Controller Task Cycle Time</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>150</defaultPU>
+   </param>
+</component>

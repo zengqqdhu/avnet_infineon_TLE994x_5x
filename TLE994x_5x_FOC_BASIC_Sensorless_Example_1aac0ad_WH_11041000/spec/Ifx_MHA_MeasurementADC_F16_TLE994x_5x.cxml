@@ -1,0 +1,170 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="MeasurementADC_F16_TLE994x_5x" displayName="MeasurementADC" library="Ifx_MHA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <param name="csaGain" symbolName="CFG_CSA_GAIN" displayName="CSA gain" index="0x3100" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="2" generatePattern="configDefine">
+      <description>Current sense amplifier gain</description>
+      <targetEvent getValueDU="Ifx_MHA_TLE994x_5x_getCsaGain" setValueDU="Ifx_MHA_TLE994x_5x_setCsaGain"/>
+      <defaultPU>5</defaultPU>
+      <enumEntry name="11.3" value="0"/>
+      <enumEntry name="14.65" value="1"/>
+      <enumEntry name="20.65" value="2"/>
+      <enumEntry name="25.1" value="3"/>
+      <enumEntry name="35.1" value="4"/>
+      <enumEntry name="50.1" value="5"/>
+   </param>
+   <!-- <param name="offset" symbolName="p_offset" displayName="CSA offset" index="0x3101" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]Current sense amplifier offset. An offset calibration is performed always between states off and on (When powerstage is enabled). To measure the offset again the parameter calibrateCSA can be set to 1. This will trigger a calibration sequence.</description>
+      <targetEvent getValueDU="Ifx_MHA_MeasurementADC_F16_TLE994x_5x_getCsaOffset" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="calibrateCSA" symbolName="p_calibrateCSA" displayName="Calibrate CSA offset" index="0x3102" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="memberInSelfStruct" visible="false">
+      <description>[CTRL_IN]Current sense amplifier offset calibration. Setting a 1 will start a calibration sequence. Calibration end is shown on monitoring output state. It will leave state calibration and enter state on.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param> -->
+   <param name="baseVoltage" symbolName="CFG_BASE_VOLTAGE_V" displayName="Base voltage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base voltage for Q15 normalization of voltage related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>24</defaultPU>
+   </param>
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>5</defaultPU>
+   </param>
+   <param name="shuntRes" symbolName="CFG_SHUNT_RES" displayName="Shunt resistance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="Ohm" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Shunt resistance of current sense single shunt</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0.005</defaultPU>
+   </param>
+   <param name="calibrationCycles" symbolName="CFG_CALIBRATION_CYCLES" displayName="CSA calibration cycles" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" physicalUnit="counts" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Set the calibration cycles of the current sense amplifier</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>128</defaultPU>
+   </param>
+   <param name="convertVdcToQ15" symbolName="CFG_CONVERT_VDC_TO_Q15" displayName="DC link voltage conversion factor" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]DC link voltage conversion factor. Factor and shift are used to convert the voltage into Q15 value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>20305</defaultPU>
+   </param>
+   <param name="vdcBits" symbolName="CFG_VDC_SHIFT_FACTOR" displayName="DC link voltage conversion shift" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]DC link voltage conversion shift. Factor and shift are used to convert the voltage into Q15 value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>13</defaultPU>
+   </param>
+   <param name="convertVshToQ15" symbolName="CFG_CONVERT_VSH_TO_Q15" displayName="Phase voltage conversion factor" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Phase voltage conversion factor. Factor and shift are used to convert the SH1-3 voltages into Q15 value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>20305</defaultPU>
+   </param>
+   <param name="vshBits" symbolName="CFG_VSH_BITS" displayName="Phase voltage conversion shift" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Phase voltage conversion shift. Factor and shift are used to convert the SH1-3 voltages into Q15 value.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>13</defaultPU>
+   </param>
+   <param name="currentGainQ11_3" symbolName="CFG_CURRENT_GAIN_Q_11_3" displayName="Current conversion factor for CSA gain = 11.3" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 11.3.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>29309</defaultPU>
+   </param>
+   <param name="currentGainQ14_65" symbolName="CFG_CURRENT_GAIN_Q_14_65" displayName="Current conversion factor for CSA gain = 14.65" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 14.65.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>22607</defaultPU>
+   </param>
+   <param name="currentGainQ20_65" symbolName="CFG_CURRENT_GAIN_Q_20_65" displayName="Current conversion factor for CSA gain = 20.65" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 20.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>32077</defaultPU>
+   </param>
+   <param name="currentGainQ25_1" symbolName="CFG_CURRENT_GAIN_Q_25_1" displayName="Current conversion factor for CSA gain = 25.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 25.1.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>26390</defaultPU>
+   </param>
+   <param name="currentGainQ35_1" symbolName="CFG_CURRENT_GAIN_Q_35_1" displayName="Current conversion factor for CSA gain = 35.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 35.1.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>18871</defaultPU>
+   </param>
+   <param name="currentGainQ50_1" symbolName="CFG_CURRENT_GAIN_Q_50_1" displayName="Current conversion factor for CSA gain = 50.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion factor. Factor and shift are used to convert the currents into Q15 values when CSA gain is 50.1.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>26443</defaultPU>
+   </param>
+   <param name="currentGainShift11_3" symbolName="CFG_CURRENT_GAIN_SHIFT_11_3" displayName="Current conversion shift for CSA gain = 11.3" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 11.3</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>10</defaultPU>
+   </param>
+   <param name="currentGainShift14_65" symbolName="CFG_CURRENT_GAIN_SHIFT_14_65" displayName="Current conversion shift for CSA gain = 14.65" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 14.65</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>10</defaultPU>
+   </param>
+   <param name="currentGainShift20_65" symbolName="CFG_CURRENT_GAIN_SHIFT_20_65" displayName="Current conversion shift for CSA gain = 20.65" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt  current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 20.65</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>11</defaultPU>
+   </param>
+   <param name="currentGainShift25_1" symbolName="CFG_CURRENT_GAIN_SHIFT_25_1" displayName="Current conversion shift for CSA gain = 25.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 25.1</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>11</defaultPU>
+   </param>
+   <param name="currentGainShift35_1" symbolName="CFG_CURRENT_GAIN_SHIFT_35_1" displayName="Current conversion shift for CSA gain = 35.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt  current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 35.1</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>11</defaultPU>
+   </param>
+   <param name="currentGainShift50_1" symbolName="CFG_CURRENT_GAIN_SHIFT_50_1" displayName="Current conversion shift for CSA gain = 50.1" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Shunt current conversion shift. Factor and shift are used to convert the currents into Q15 values when CSA gain is 50.1</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>12</defaultPU>
+   </param>
+   <!-- <param name="state" symbolName="p_status.state" displayName="State" index="0x3110" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]State machine state of the Measurement ADC.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>1</defaultPU>
+      <enumEntry name="init" value="0"/>
+      <enumEntry name="off" value="1"/>
+      <enumEntry name="on" value="2"/>
+      <enumEntry name="calibration" value="3"/>
+      <enumEntry name="fault" value="4"/>
+      <enumEntry name="bist" value="5"/>
+   </param> -->
+   <!-- <param name="shuntCurrents_0" symbolName="p_output.shuntCurrentsQ15[0]" displayName="Measured shunt current 0" index="0x3111" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct" visible="false">
+      <description>[PDO_OUT]This is the first of two measured shunt currents from single shunt topology.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="shuntCurrents_1" symbolName="p_output.shuntCurrentsQ15[1]" displayName="Measured shunt current 1" index="0x3112" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="A" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct" visible="false">
+      <description>[PDO_OUT]This is the second of two measured shunt currents from single shunt topology.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="dcLinkVoltage" symbolName="p_output.dcLinkVoltageQ15" displayName="Measured DC link voltage" index="0x3113" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="V" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]The measured voltage at the DC link capacitors.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU> -->
+   <!-- </param> -->
+   <!-- <param name="isInStateOn" symbolName="" displayName="Actual state is 'on' indicator" index="0x3116" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="1" generatePattern="none">
+      <description>[MON_OUT]This monitoring output returns true, when the measurement ADC is in on state, otherwise it returns false.</description>
+      <targetEvent getValueDU="Ifx_MHA_MeasurementADC_F16_TLE994x_5x_isInStateOn" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+   </param> -->
+   <!-- <param name="clearFaultIsPending" symbolName="p_clearFault" displayName="Clear fault is pending indicator" index="0x3117" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readOnly" userLevel="1" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]This monitoring output returns whether a clear fault is still pending (true) or was processed (false).</description>
+      <targetEvent getValueDU="Ifx_MHA_MeasurementADC_F16_TLE994x_5x_clearFaultIsPending" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="error_overcurrent" symbolName="p_status.overcurrent" displayName="Overcurrent flag" index="0x3118" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[MON_OUT]CSC Overcurrent status of the Measurement ADC.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="enableFaultOut" symbolName="CFG_ENABLE_FAULT_OUT" displayName="Enable fault user callback" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Enable fault user callback</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+   </param> -->
+</component>

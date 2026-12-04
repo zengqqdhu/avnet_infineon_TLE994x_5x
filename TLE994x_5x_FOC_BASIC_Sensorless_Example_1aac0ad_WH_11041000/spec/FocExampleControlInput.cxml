@@ -1,0 +1,24 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="FocExampleControlInput" displayName="FocExampleControlInput" includes="" multiInstance="false" compVersion="1.3.0">
+   <param name="enable" symbolName="enable" displayName="Enable" index="0x5100" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="paramInStruct">
+      <description>This control input enables or disables the control</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1</maxPU>
+   </param>
+   <param name="referenceSpeed" symbolName="referenceSpeed_rpm" displayName="Reference speed" index="0x5101" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int16_t" dataTypePU="int16_t" decimalPlaces="0" step="1" physicalUnit="rpm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="paramInStruct">
+      <description>Reference speed in rpm</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+      <minPU>-7000</minPU>
+      <maxPU>7000</maxPU>
+   </param>
+   <param name="resetErrors" symbolName="resetErrors" displayName="Reset Errors" index="0x5102" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="false" isPartOfParDownload="false" userLevel="0" generatePattern="paramInStruct">
+      <description>This control input resets all errors</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>0</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1</maxPU>
+   </param>
+</component>

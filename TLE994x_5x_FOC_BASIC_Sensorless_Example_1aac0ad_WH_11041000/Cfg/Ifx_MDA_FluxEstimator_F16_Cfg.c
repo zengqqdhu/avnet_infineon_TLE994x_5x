@@ -1,0 +1,35 @@
+/*
+ * Copyright (c) 2026 Infineon Technologies AG. All Rights Reserved.
+ *
+ * Use of this file is subject to the terms of use agreed between (i) you or the company in which ordinary course of
+ * business you are acting and (ii) Infineon Technologies AG, its affiliates or its licensees. If and as long as no
+ * such terms of use are agreed, use of this file is subject to the Evaluation Software License Agreement distributed
+ * along with this file within the software delivery package.
+ *
+ */
+
+/**
+ * \file Ifx_MDA_FluxEstimator_F16_Cfg.c
+ * \brief Component configuration generated from:
+ *          python file: spec/Ifx_MDA_FluxEstimator_F16.py
+ *          class:       Ifx_MDA_FluxEstimator_F16
+ */
+
+/******************************************************************************/
+/*----------------------------------Includes----------------------------------*/
+/******************************************************************************/
+#include "Ifx_MDA_FluxEstimator_F16.h"
+#include "stdint.h"
+
+/******************************************************************************/
+/*-----------------------------Data Structures--------------------------------*/
+/******************************************************************************/
+/* *INDENT-OFF* */
+Ifx_MDA_FluxEstimator_F16_Param g_fluxEstimatorParam =
+    {
+        .samplingTime = 3430, /**< samplingTime_DU */
+        .timeConstant = 163,  /**< timeConstant_DU */
+        .phaseResQ15  = 5734, /**< phaseRes_DU */
+        .phaseIndQ15  = 1715, /**< phaseInd_DU */
+    };
+/* *INDENT-ON* */

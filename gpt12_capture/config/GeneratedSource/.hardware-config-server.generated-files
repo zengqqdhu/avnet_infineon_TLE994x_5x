@@ -1,0 +1,9 @@
+ifxcfg_notices.h
+ifxcfg_peripherals.c
+ifxcfg_peripherals.h
+ifxcfg_pins.c
+ifxcfg_pins.h
+ifxcfg_routing.c
+ifxcfg_routing.h
+ifxcfg_system.c
+ifxcfg_system.h

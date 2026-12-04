@@ -1,0 +1,7 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="TbStreaming" displayName="TbStreaming" library="Ifx_FHA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <param name="txPointers" symbolName="g_txPointers" displayName="Tx pointers" index="0x3400" dynamicConfig="true" staticConfig="false" subIndexCount="16" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="uint32_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" generatePattern="globalVariable" visible="false">
+      <description>Array of pointers that can be changed to send selected SPI data.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+   </param>
+</component>

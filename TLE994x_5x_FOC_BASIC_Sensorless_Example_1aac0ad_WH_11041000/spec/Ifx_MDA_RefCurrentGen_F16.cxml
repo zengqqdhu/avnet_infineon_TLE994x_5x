@@ -1,0 +1,204 @@
+<?xml version="1.0"?>
+<component xsdVersion="2.0" name="RefCurrentGen_F16" displayName="RefCurrentGen" library="Ifx_MDA" multiInstance="true" includes="" compVersion="1.3.0" libraryVersion="1.3.0">
+   <!-- configDefine parameter -->
+   <param name="lutSize" symbolName="CFG_LUT_SIZE_BITS" displayName="Lookup table size" dynamicConfig="false" staticConfig="true" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" physicalUnit="bits" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="1" generatePattern="configDefine">
+      <description>Lookup table size</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL"/>
+      <defaultPU>3</defaultPU>
+      <enumEntry name="3" value="3"/>
+      <enumEntry name="4" value="4"/>
+   </param>
+   <param name="samplingTime" symbolName="CFG_SAMPLING_TIME" displayName="Sampling time of the component (used for flux linkage filter)" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>Sampling time of the component (used for filter for the flux linkage input to the current and torque tables)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1500</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+   <param name="minFluxMtpa" symbolName="CFG_MIN_FLUX_MTPA" displayName="Minimum flux linkage for MTPA" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="mWb" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Minimum flux linkage for MTPA</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5.300</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>8.185</maxPU>
+   </param>
+   <param name="minFluxFieldWeakening" symbolName="CFG_MIN_FLUX_FW" displayName="Minimum flux linkage for field weakening" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="mWb" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="configDefine">
+      <description>[INTERNAL]Minimum flux linkage for field weakening</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5.300</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>8.185</maxPU>
+   </param>
+
+   <!-- paramInStruct parameter-->
+   <param name="calcMode" symbolName="calcMode" displayName="Reference current generation mode" index="0x4601" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Calculation mode used for reference current generation</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getCalcMode" setValueDU="Ifx_MDA_RefCurrentGen_F16_setCalcMode" />
+      <defaultPU>2</defaultPU>
+      <enumEntry name="Zero D-Current" value="0"/>
+      <enumEntry name="MTPA" value="1"/>
+      <enumEntry name="Field Weakening" value="2"/>
+      <enumEntry name="Field Weakening with Feedback PI Controller" value="3"/>
+   </param>
+   <param name="phaseRes" symbolName="phaseRes" displayName="Phase resistance" index="0x4602" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="Ohm" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Phase resistance</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getPhaseRes" setValueDU="Ifx_MDA_RefCurrentGen_F16_setPhaseRes" />
+      <defaultPU>0.750</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>4.790</maxPU>
+   </param>
+   <param name="directPhaseInd" symbolName="directPhaseInd" displayName="Direct phase inductance" index="0x4603" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Motor D-Axis Inductance / Direct phase inductance</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getDirectPhaseInd" setValueDU="Ifx_MDA_RefCurrentGen_F16_setDirectPhaseInd" />
+      <defaultPU>1.05</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1.6371</maxPU>
+   </param>
+   <param name="quadraturePhaseInd" symbolName="quadraturePhaseInd" displayName="Quadrature phase inductance" index="0x4604" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Motor Q-Axis inductance / Quadrature phase inductance</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getQuadraturePhaseInd" setValueDU="Ifx_MDA_RefCurrentGen_F16_setQuadraturePhaseInd" />
+      <defaultPU>1.05</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>1.6371</maxPU>
+   </param>
+   <param name="permanentMagnetFlux" symbolName="permanentMagnetFlux" displayName="Permanent-magnet flux linkage" index="0x4605" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Permanent-magnet flux linkage</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getPermanentMagnetFlux" setValueDU="Ifx_MDA_RefCurrentGen_F16_setPermanentMagnetFlux" />
+      <defaultPU>5.3000</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>8.1855</maxPU>
+   </param>
+   <param name="maxCurrentAmplitude" symbolName="maxCurrentAmplitude" displayName="Maximum current amplitude" index="0x4606" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="paramInStruct">
+      <description>Maximum current amplitude</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getMaxCurrentAmplitude" setValueDU="Ifx_MDA_RefCurrentGen_F16_setMaxCurrentAmplitude" />
+      <defaultDU>13107</defaultDU>
+      <defaultPU>2</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>5</maxPU>
+   </param>
+   <param name="fluxFilterTimeConstant" symbolName="fluxFilterTimeConstant" displayName="Time constant of the flux linkage filter" index="0x4607" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="us" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="paramInStruct">
+      <description>Time constant of the filter for the flux linkage input to the current and torque tables</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getFluxFilterTimeConstant" setValueDU="Ifx_MDA_RefCurrentGen_F16_setFluxFilterTimeConstant" />
+      <defaultDU>6000</defaultDU>
+      <defaultPU>6000</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>32767</maxPU>
+   </param>
+   <param name="feedbackPiPropGain" symbolName="feedbackPiPropGain" displayName="feedback pi proportional gain" index="0x4609" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="A/V" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>feedback pi proportional gain</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getFeedbackPiPropGain" setValueDU="Ifx_MDA_RefCurrentGen_F16_setFeedbackPiPropGain" />
+      <defaultPU>0</defaultPU>
+   </param>
+   <param name="feedbackPiIntegGain" symbolName="feedbackPiIntegGainSamplingTime" displayName="feedback pi integral gain" index="0x460A" dynamicConfig="true" staticConfig="true" subIndexCount="0" dataTypeDU="Ifx_Math_Fract16Q" dataTypeTU="float" dataTypePU="double" decimalPlaces="6" step="0.000001" physicalUnit="As/V" accessMode="readWrite" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="true" userLevel="1" generatePattern="paramInStruct">
+      <description>feedback pi integral gain</description>
+      <targetEvent getValueDU="Ifx_MDA_RefCurrentGen_F16_getFeedbackPiIntegGainSamplingTime" setValueDU="Ifx_MDA_RefCurrentGen_F16_setFeedbackPiIntegGainSamplingTime" />
+      <defaultPU>200</defaultPU>
+   </param>
+
+   <!-- global Parameters -->
+   <param name="maxFluxTable" symbolName="maxFluxTable" displayName="Maximum flux linkage table" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="mWb" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Lookup table storing the maximum flux linkage for the current amplitude from 0 to base current</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="torqueTableMtpa" symbolName="torqueTableMtpa" displayName="Torque limit table for MTPA" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="mNm" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Lookup table storing the maximum torque for minimum to maximum flux linkage (for MTPA)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="torqueTableFieldWeakening" symbolName="torqueTableFieldWeakening" displayName="Torque limit table for field weakening" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="mNm" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Lookup table storing the maximum torque for minimum to maximum flux linkage (for MTPA)</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="dCurrentTable" symbolName="dCurrentTable" displayName="Direct-axis current table" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="A" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Lookup table storing the direct-axis current reference values for zero to maximum torque</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="qCurrentTable" symbolName="qCurrentTable" displayName="Quadrature-axis current table" dynamicConfig="false" staticConfig="true" dataTypeDU="int16_t" dataTypePU="double" decimalPlaces="0" step="1" physicalUnit="A" userLevel="2" generatePattern="globalVariable" isRuntimeConst="true">
+      <description>Lookup table storing the quadrature-axis current reference values for zero to maximum torque</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+
+   <!-- base values -->
+   <param name="baseResistance" symbolName="CFG_BASE_RESISTANCE_OHM" displayName="Base resistance" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint16_t" dataTypePU="double" decimalPlaces="2" step="0.01" physicalUnit="Ohm" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base resistance for Q15 normalization of resistance related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4.8</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="baseFlux" symbolName="CFG_BASE_FLUX_MWB" displayName="Base flux" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mWb" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base flux for Q15 normalization of flux related parameters.
+         Calculation: self.base_voltage * self.base_time</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>8.1855</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="baseMechTorque" symbolName="CFG_BASE_MECH_TORQUE_NM" displayName="Base mechanical torque" dynamicConfig="false" staticConfig="true" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="Nm" accessMode="readOnly" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base mechanical torque for Q15 normalization of torque related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0.29</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+   <param name="baseVoltage" symbolName="CFG_BASE_VOLTAGE_V" displayName="Base voltage" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="V" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base voltage for Q15 normalization of voltage related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>24</defaultPU>
+      <minPU>0.001</minPU>
+      <maxPU>10000</maxPU>
+   </param>
+   <param name="baseCurrent" symbolName="CFG_BASE_CURRENT_A" displayName="Base current" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readWrite" changeWhileMotorRunning="false" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base current for Q15 normalization of current related parameters.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>5</defaultPU>
+      <minPU>0.001</minPU>
+      <maxPU>10000</maxPU>
+   </param>
+   <param name="baseInductance" symbolName="CFG_BASE_INDUCTANCE_MH" displayName="Base inductance" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint32_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mH" accessMode="readOnly" changeWhileMotorRunning="false" isPartOfParSet="false" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Base inductance for Q15 normalization of inductance related parameters.
+         Calculation: base_voltage * base_time * base_current^-1</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>1.6371</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>100</maxPU>
+   </param>
+
+   <!-- motor parameter -->
+   <param name="polePairs" symbolName="CFG_POLE_PAIRS" displayName="Pole pairs" dynamicConfig="false" staticConfig="true" subIndexCount="0" dataTypeDU="uint16_t" dataTypeTU="uint16_t" dataTypePU="uint16_t" decimalPlaces="0" step="1" accessMode="readWrite" isPartOfParSet="true" isPartOfParDownload="false" userLevel="2" generatePattern="none">
+      <description>Pole pairs</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>4</defaultPU>
+      <minPU>1</minPU>
+      <maxPU>50</maxPU>
+   </param>
+
+   <!-- PDOs -->
+   <param name="refCurrentD" symbolName="p_output.refCurrents.real" displayName="Reference d current" index="0x4611" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output represents the reference direct current.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+      <minPU>-5.000</minPU>
+      <maxPU>5.000</maxPU>
+   </param>
+   <param name="refCurrentQ" symbolName="p_output.refCurrents.imag" displayName="Reference q current" index="0x4612" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="int32_t" dataTypePU="double" decimalPlaces="3" step="0.001" physicalUnit="A" accessMode="readOnly" userLevel="0" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]This output represents the reference quadarature current.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+      <minPU>-5.000</minPU>
+      <maxPU>5.000</maxPU>
+   </param>
+   <param name="limitedRefTorque" symbolName="p_output.limitedRefTorque" displayName="Limited reference torque" index="0x4613" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="int16_t" dataTypeTU="uint32_t" dataTypePU="double" decimalPlaces="4" step="0.0001" physicalUnit="mNm" accessMode="readOnly" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Limited reference torque</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+      <minPU>0</minPU>
+      <maxPU>163.7108</maxPU>
+   </param>
+   <param name="turnOffBehavior" symbolName="p_output.turnOffBehavior" displayName="Turn-off behavior" index="0x4614" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="uint8_t" dataTypeTU="uint8_t" dataTypePU="uint8_t" decimalPlaces="0" step="1" accessMode="readOnly" changeWhileMotorRunning="true" isPartOfParSet="true" isPartOfParDownload="false" userLevel="1" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Turn-off behavior</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+      <defaultPU>0</defaultPU>
+      <enumEntry name="Safe" value="0"/>
+      <enumEntry name="Potential overvoltage" value="1"/>
+   </param>
+</component>

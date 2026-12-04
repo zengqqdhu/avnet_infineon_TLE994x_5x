@@ -1,0 +1,32 @@
+<?xml version="1.0" ?>
+<component xsdVersion="2.0" name="ErrorCollect" displayName="ErrorCollect" includes="" multiInstance="false" compVersion="1.3.0">
+   <!-- PDOs -->
+   <param name="error_bdrv_faultOverCurrent" symbolName="bdrv.faultOverCurrent" displayName="Bridge Driver: Fault Over Current" index="0x5300" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Bridge Driver: Fault Over Current.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_bdrv_faultOverVoltage" symbolName="bdrv.faultOverVoltage" displayName="Bridge Driver: Fault Over Voltage" index="0x5301" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Bridge Driver: Fault Over Voltage.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_bdrv_faultUnderVoltage" symbolName="bdrv.faultUnderVoltage" displayName="Bridge Driver: Fault Under Voltage" index="0x5302" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Bridge Driver: Fault Under Voltage.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_ccu7_faultTrap" symbolName="ccu7.faultTrap" displayName="CCU7: Fault Trap" index="0x5303" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]CCU7: Fault Trap.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_csa_faultBist" symbolName="csa.faultBist" displayName="CSA: Fault BIST" index="0x5304" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]CSA: Fault BIST.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_csa_faultOverCurrent" symbolName="csa.faultOverCurrent" displayName="CSA: Fault Over Current" index="0x5305" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]CSA: Fault Over Current.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+   <param name="error_errorActive" symbolName="errorActive" displayName="Error Active" index="0x5306" dynamicConfig="true" staticConfig="false" subIndexCount="0" dataTypeDU="bool" dataTypeTU="bool" dataTypePU="bool" decimalPlaces="0" step="1" physicalUnit="" accessMode="readOnly" userLevel="2" generatePattern="memberInSelfStruct">
+      <description>[PDO_OUT]Error Active.</description>
+      <targetEvent getValueDU="NULL" setValueDU="NULL" />
+   </param>
+</component>

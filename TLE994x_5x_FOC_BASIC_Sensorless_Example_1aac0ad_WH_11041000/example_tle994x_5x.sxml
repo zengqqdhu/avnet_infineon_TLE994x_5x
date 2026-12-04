@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<solution xsdVersion="2.0" name="example_tle994x_5x" xmlns:xsi="https://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="docs/schemata/solution.xsd">
+    <project path="example_tle994x_5x.psxml" />
+</solution>

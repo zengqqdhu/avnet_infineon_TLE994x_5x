@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<variableRoleMap version="1.0"
+                 xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                 xsi:noNamespaceSchemaLocation="variablerolemap.xsd">
+  <role name="referenceSpeed">
+    <match>
+      <pathPattern>^Motorcontrol/g_mctrlExampleParam/referenceSpeed$</pathPattern>
+    </match>
+  </role>
+  <role name="estimatedSpeed">
+    <match>
+      <pathPattern>^Motorcontrol/g_focSolutionParam/estimatedSpeed$</pathPattern>
+    </match>
+  </role>
+  <role name="state">
+    <match>
+      <pathPattern>^Motorcontrol/g_focSolutionParam/state$</pathPattern>
+    </match>
+  </role>
+  <role name="subState">
+    <match>
+      <pathPattern>^Motorcontrol/g_focSolutionParam/subState$</pathPattern>
+    </match>
+  </role>
+  <role name="clearFault">
+    <match>
+      <pathPattern>^Motorcontrol/g_mctrlExampleParam/clrFaultFoc$</pathPattern>
+    </match>
+    <action name="enable" value="true" raw="true"/>
+    <action name="disable" value="false" raw="true"/>
+  </role>
+  <role name="enableMotorFlags">
+    <match>
+      <rawTypePattern>^bool$</rawTypePattern>
+      <pathPattern>^Motorcontrol/g_mctrlExampleParam/enableControl$</pathPattern>
+    </match>
+    <match>
+      <rawTypePattern>^bool$</rawTypePattern>
+      <pathPattern>^Motorcontrol/g_mctrlExampleParam/enablePowerStage$</pathPattern>
+    </match>
+    <action name="start" value="true" raw="true"/>
+    <action name="stop" value="false" raw="true"/>
+  </role>
+  <role name="errorFlags">
+    <match>
+      <rawTypePattern>^bool$</rawTypePattern>
+      <pathPattern>^.*/error_\w+$</pathPattern>
+    </match>
+  </role>
+  <role name="warningFlags">
+    <match>
+      <rawTypePattern>^bool$</rawTypePattern>
+      <pathPattern>^.*/warning_\w+$</pathPattern>
+    </match>
+  </role>
+  <role name="enableFlags">
+    <match>
+      <rawTypePattern>^bool$</rawTypePattern>
+      <pathPattern>^.*/enable_\w+$</pathPattern>
+    </match>
+  </role>
+  <role name="plotVariables">
+    <include role="referenceSpeed"/>
+    <include role="estimatedSpeed"/>
+  </role>
+</variableRoleMap>
