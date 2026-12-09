@@ -205,6 +205,92 @@ __USED volatile struct
     int16_t currentCommandQQ15;
 } g_focFaultSnapshot;
 
+#define FOC_TRACE_SAMPLES 12U
+#define FOC_TRACE_POST_SWITCH_SAMPLES 7U
+#define FOC_TRACE_RUN_FOC_STATE 4U /* MC_STATE_RUN_FOC in Ifx_MS_SimpleAsFOC.c */
+
+typedef struct
+{
+    uint32_t tick_ms;
+    uint32_t i2fAngle;
+    uint32_t estimatedAngle;
+    int16_t estimatedSpeedQ15;
+    int16_t currentCommandQQ15;
+    int16_t currentQQ15;
+    uint8_t motorState;
+    uint8_t bdrvVdsStatus;
+} FocTraceSample;
+
+typedef struct
+{
+    FocTraceSample samples[FOC_TRACE_SAMPLES];
+    uint8_t next;
+    uint8_t count;
+} FocTraceWindow;
+
+__USED volatile struct
+{
+    FocTraceWindow transition;
+    FocTraceWindow fault;
+    uint32_t switchTick_ms;
+    uint8_t switchSeen;
+    uint8_t postSwitchSamples;
+} g_focTrace;
+
+static void appendFocTraceSample(volatile FocTraceWindow *window, const FocTraceSample *sample)
+{
+    window->samples[window->next] = *sample;
+    window->next = (window->next + 1U) % FOC_TRACE_SAMPLES;
+    if (window->count < FOC_TRACE_SAMPLES)
+    {
+        window->count++;
+    }
+}
+
+static void recordFocTrace(bool faultActive)
+{
+    static uint32_t tick_ms;
+    tick_ms++;
+    if (g_focFaultSnapshot.valid != 0U ||
+        (!g_focExampleControlInputParam.enable && !faultActive))
+    {
+        return;
+    }
+
+    uint8_t motorState = g_foc.state_machine.par_actual_state;
+    bool firstClosedLoop = !g_focTrace.switchSeen && (motorState == FOC_TRACE_RUN_FOC_STATE);
+    if (firstClosedLoop)
+    {
+        g_focTrace.switchSeen = 1U;
+        g_focTrace.switchTick_ms = tick_ms;
+    }
+
+    if ((tick_ms % 2U) != 0U && !faultActive && !firstClosedLoop)
+    {
+        return;
+    }
+
+    FocTraceSample sample = {
+        .tick_ms = tick_ms,
+        .i2fAngle = Ifx_MDA_IToFController_F16_getAnglePreviousValue(&g_foc.iToF),
+        .estimatedAngle = g_foc.speedEstimator.p_output.estimatedAngle,
+        .estimatedSpeedQ15 = g_foc.estimatedSpeed,
+        .currentCommandQQ15 = g_foc.dqCommand.imag,
+        .currentQQ15 = g_foc.currentsDQ.imag,
+        .motorState = motorState,
+        .bdrvVdsStatus = BDRV->STS.reg & 0x3FU
+    };
+    appendFocTraceSample(&g_focTrace.fault, &sample);
+    if (g_focTrace.postSwitchSamples < FOC_TRACE_POST_SWITCH_SAMPLES)
+    {
+        appendFocTraceSample(&g_focTrace.transition, &sample);
+        if (g_focTrace.switchSeen)
+        {
+            g_focTrace.postSwitchSamples++;
+        }
+    }
+}
+
 /******************************************************************************/
 /*-------------------------Function Implementations---------------------------*/
 /******************************************************************************/
@@ -484,9 +570,17 @@ static void updateErrorStatusAndMctrlReference(void)
         g_focExampleControlInputParam.resetErrors = false;
         errorCollectResetErrors(&g_errorCollection);
         g_focFaultSnapshot.valid = 0U;
+        g_focTrace.transition.next = 0U;
+        g_focTrace.transition.count = 0U;
+        g_focTrace.fault.next = 0U;
+        g_focTrace.fault.count = 0U;
+        g_focTrace.switchTick_ms = 0U;
+        g_focTrace.switchSeen = 0U;
+        g_focTrace.postSwitchSamples = 0U;
     }
 
     errorCollectUpdate(&g_errorCollection);
+    recordFocTrace(g_errorCollection.errorActive);
 
     /* disable motor control in case of active errors */
     if (g_errorCollection.errorActive)
