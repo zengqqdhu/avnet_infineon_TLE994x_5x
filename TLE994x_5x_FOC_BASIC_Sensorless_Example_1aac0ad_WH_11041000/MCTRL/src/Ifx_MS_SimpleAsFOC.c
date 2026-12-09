@@ -58,6 +58,8 @@ enum
 #define FOC_OBSERVER_WAIT_SAMPLES 250U
 #define FOC_REVERSE_SPEED_SAMPLES 3U
 #define FOC_HANDOVER_MIN_COS_Q15 16384
+/* About 1 N*m/s in either direction at the configured 2 ms speed-loop period. */
+#define FOC_TORQUE_STEP_Q15 64
 
 /******************************************************************************/
 /*-----------------------Private Function Prototypes--------------------------*/
@@ -374,6 +376,7 @@ static void Ifx_MS_SimpleAsFOC_I2fTransition(Ifx_MS_SimpleAsFOC *self)
         transitionTorque = Ifx_Math_Limit_F16_execute(&self->torqueLimit, transitionTorque);
         Ifx_Math_Pi_F16_setIntegPreviousValue(&self->speedPi, transitionTorque);
         self->antiWindupCtrl = Ifx_Math_Pi_F16_AntiWindupCtrl_no;
+        self->referenceTorque = transitionTorque;
         self->reverseSpeedSamples = 0U;
 
         __disable_irq();
@@ -409,8 +412,11 @@ static void Ifx_MS_SimpleAsFOC_FOCDo(Ifx_MS_SimpleAsFOC *self)
     if (((self->rateLimitInSpeedQ15 > 0) && (self->estimatedSpeed < 0)) ||
         ((self->rateLimitInSpeedQ15 < 0) && (self->estimatedSpeed > 0)))
     {
-        /* Freeze the PI and request zero current while confirming a reversal. */
+        /* Remove drive current and clear PI memory while confirming a reversal. */
         self->dqCommand = (Ifx_Math_CmpFract16){ .real = 0, .imag = 0 };
+        Ifx_Math_Pi_F16_setIntegPreviousValue(&self->speedPi, 0);
+        self->antiWindupCtrl = Ifx_Math_Pi_F16_AntiWindupCtrl_no;
+        self->referenceTorque = 0;
         if (++self->reverseSpeedSamples >= FOC_REVERSE_SPEED_SAMPLES)
         {
             self->closedLoopDirectionLost = true;
@@ -439,9 +445,17 @@ static void Ifx_MS_SimpleAsFOC_FOCDo(Ifx_MS_SimpleAsFOC *self)
         self->dcLinkVoltageQ15,
         self->estimatedSpeed);
 
+    /* Rate-limit torque increases in either direction. Reductions from the
+     * power limiter and transitions through zero still take effect immediately. */
+    Ifx_Math_Fract16 previousTorque = self->referenceTorque;
+    Ifx_Math_Fract16 positiveLimit = Ifx_Math_AddSat_F16(Ifx_Math_Max_F16(previousTorque, 0), FOC_TORQUE_STEP_Q15);
+    Ifx_Math_Fract16 negativeLimit = Ifx_Math_SubSat_F16(Ifx_Math_Min_F16(previousTorque, 0), FOC_TORQUE_STEP_Q15);
+    Ifx_Math_Fract16 rampedTorque = Ifx_Math_Max_F16(negativeLimit,
+        Ifx_Math_Min_F16(torqueOutPowerLimitation, positiveLimit));
+
     /* Calculate reference currents for reference torque */
     refCurrentGenOutput =
-        Ifx_MS_SimpleAsFOC_executeRefCurrentGen(self, torqueOutPowerLimitation, self->estimatedSpeed);
+        Ifx_MS_SimpleAsFOC_executeRefCurrentGen(self, rampedTorque, self->estimatedSpeed);
     refCurrents         = refCurrentGenOutput.refCurrents;
 
     /* Check anti windup status */

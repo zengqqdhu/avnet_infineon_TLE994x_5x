@@ -22,13 +22,15 @@
 #include "Ifx_Math_Atan2.h"
 #include "Ifx_Math_LowPass1st_F16.h"
 #include "Ifx_Math_Mul.h"
-#include "Ifx_Math_Sub.h"
+#include "Ifx_Math_Sat.h"
+#include "Ifx_Math_SubSat.h"
 #include "Ifx_Math_Sqrt.h"
 
 /******************************************************************************/
 /*-----------------------------------Macros-----------------------------------*/
 /******************************************************************************/
-#define LUT_SHIFT (15 - IFX_MATH_ADVANCEDMATH_F16_CFG_SQRT_TABLE_SIZE)
+#define FLUX_LUT_INDEX_SHIFT (30 - IFX_MATH_ADVANCEDMATH_F16_CFG_SQRT_TABLE_SIZE)
+#define FLUX_MAGNITUDE_ONE_SQUARED (1UL << 30)
 
 /******************************************************************************/
 /*-----------------------Private Function Prototypes--------------------------*/
@@ -65,10 +67,7 @@ void Ifx_MDA_FluxEstimator_F16_execute(
 {
     Ifx_MDA_FluxEstimator_F16_Output output;
     Ifx_Math_CmpFract16              rotorFlux;
-    Ifx_Math_Fract32                 realSquare;
-    Ifx_Math_Fract32                 imagSquare;
-    uint16_t                         lutIndex;
-    Ifx_Math_Fract16                 amplitude;
+    uint32_t                         magnitudeSquared;
 
     /* Calculate rotor flux */
     rotorFlux.real = Ifx_MDA_FluxEstimator_F16_calcFlux(self,
@@ -80,15 +79,20 @@ void Ifx_MDA_FluxEstimator_F16_execute(
         statorVoltage.imag,
         statorCurrent.imag);
 
-    /* Determine flux amplitude */
-    realSquare = (Ifx_Math_Fract32)rotorFlux.real * (Ifx_Math_Fract32)rotorFlux.real;
-    imagSquare = (Ifx_Math_Fract32)rotorFlux.imag * (Ifx_Math_Fract32)rotorFlux.imag;
-    lutIndex   = (uint16_t)((realSquare + imagSquare) >> (15 + LUT_SHIFT));
-    amplitude  = Ifx_Math_AdvancedMath_F16_sqrtTable[lutIndex + 1] + 1;
-
-    /* Determine Sin Cos */
-    output.sinCos.sin = (Ifx_Math_Fract16)(((Ifx_Math_Fract32)rotorFlux.imag << 15) / (Ifx_Math_Fract32)amplitude);
-    output.sinCos.cos = (Ifx_Math_Fract16)(((Ifx_Math_Fract32)rotorFlux.real << 15) / (Ifx_Math_Fract32)amplitude);
+    /* Keep the square-root lookup in range without changing the flux direction. */
+    magnitudeSquared = (uint32_t)((int32_t)rotorFlux.real * rotorFlux.real) +
+                       (uint32_t)((int32_t)rotorFlux.imag * rotorFlux.imag);
+    if (magnitudeSquared >= FLUX_MAGNITUDE_ONE_SQUARED)
+    {
+        rotorFlux.real /= 2;
+        rotorFlux.imag /= 2;
+        magnitudeSquared = (uint32_t)((int32_t)rotorFlux.real * rotorFlux.real) +
+                           (uint32_t)((int32_t)rotorFlux.imag * rotorFlux.imag);
+    }
+    uint32_t lutIndex = (magnitudeSquared >> FLUX_LUT_INDEX_SHIFT) + 1U;
+    int32_t amplitude = (int32_t)Ifx_Math_AdvancedMath_F16_sqrtTable[lutIndex] + 1;
+    output.sinCos.sin = Ifx_Math_Sat_F16_F32(((int32_t)rotorFlux.imag * 32768) / amplitude);
+    output.sinCos.cos = Ifx_Math_Sat_F16_F32(((int32_t)rotorFlux.real * 32768) / amplitude);
 
     /* Set outputs */
     self->p_output = output;
@@ -113,15 +117,15 @@ static inline Ifx_Math_Fract16 Ifx_MDA_FluxEstimator_F16_calcFlux(
     indVoltage = Ifx_Math_Mul_F16(statorCurrent, self->param->phaseIndQ15);
 
     /* Uind = Us - U_R */
-    inducedVoltage = Ifx_Math_Sub_F16(statorVoltage, resVoltage);
+    inducedVoltage = Ifx_Math_SubSat_F16(statorVoltage, resVoltage);
 
     /* Calculate stator flux, Psi_s = integral(Uind) */
-    *filterValue = *filterValue - Ifx_Math_Mul_F16(*filterValue, self->param->timeConstant) + Ifx_Math_Mul_F16(
-        inducedVoltage,
-        self->param->samplingTime);
+    int32_t nextFlux = (int32_t)*filterValue - Ifx_Math_Mul_F16(*filterValue, self->param->timeConstant) +
+                       Ifx_Math_Mul_F16(inducedVoltage, self->param->samplingTime);
+    *filterValue = Ifx_Math_Sat_F16_F32(nextFlux);
 
-    /* Calculate the estimated rotor flux, Psi_r = Psi_s - Uind */
-    rotorFluxAdjusted = Ifx_Math_Sub_F16(*filterValue, indVoltage);
+    /* Calculate the estimated rotor flux, Psi_r = Psi_s - L * I. */
+    rotorFluxAdjusted = Ifx_Math_SubSat_F16(*filterValue, indVoltage);
 
     /* Return rotor flux */
     return rotorFluxAdjusted;

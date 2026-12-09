@@ -205,8 +205,8 @@ __USED volatile struct
     int16_t currentCommandQQ15;
 } g_focFaultSnapshot;
 
-#define FOC_TRACE_SAMPLES 12U
-#define FOC_TRACE_POST_SWITCH_SAMPLES 7U
+#define FOC_TRACE_SAMPLES 6U
+#define FOC_TRACE_POST_SWITCH_SAMPLES 4U
 #define FOC_TRACE_RUN_FOC_STATE 4U /* MC_STATE_RUN_FOC in Ifx_MS_SimpleAsFOC.c */
 
 typedef struct
