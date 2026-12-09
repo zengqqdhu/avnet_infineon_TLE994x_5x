@@ -65,7 +65,7 @@
         </componentInstance>
         <componentInstance sourceName="Ifx_MDA.SpeedEstimator_F16">
             <instanceItem name="g_speedEstimatorParam" selfInstName="g_foc.speedEstimator">
-                <valuePU paramName="angleGain">1000</valuePU>
+                <valuePU paramName="angleGain">159.155</valuePU>
                 <valuePU paramName="baseSpeed">2094</valuePU>
                 <valuePU paramName="samplingTime">2000</valuePU>
             </instanceItem>

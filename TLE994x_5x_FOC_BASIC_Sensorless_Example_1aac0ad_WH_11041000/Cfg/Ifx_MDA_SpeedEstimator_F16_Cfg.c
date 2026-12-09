@@ -29,7 +29,8 @@
 Ifx_MDA_SpeedEstimator_F16_Param g_speedEstimatorParam =
     {
         .samplingTime = 21840,                        /**< samplingTime_DU */
-        .angleGain    = {.value=32767, .qFormat=14 }, /**< angleGain_TU */
+        /* At 2 ms, 159.155 /s gives approximately unit phase correction near lock. */
+        .angleGain    = {.value=20860, .qFormat=16 }, /**< angleGain_TU */
         .speedGain    = {.value=31462, .qFormat=18 }, /**< speedGain_TU */
     };
 /* *INDENT-ON* */
