@@ -352,6 +352,10 @@ typedef struct
      */
     Ifx_MS_SimpleAsFOC_ErrorState errorState;
     bool closedLoopDirectionRejected;
+    bool closedLoopDirectionLost;
+    uint8_t observerTrackingSamples;
+    uint8_t observerWaitSamples;
+    uint8_t reverseSpeedSamples;
 }Ifx_MS_SimpleAsFOC;
 
 #endif /* IFX_MS_SIMPLE_AS_FOC_TYPES_H */

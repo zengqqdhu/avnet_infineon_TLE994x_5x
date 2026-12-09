@@ -320,7 +320,8 @@ static void recordFocTrace(bool faultActive)
         g_focTrace.switchTick_ms = tick_ms;
     }
 
-    if (motorState == FOC_TRACE_RUN_FOC_STATE)
+    if ((motorState == FOC_TRACE_RUN_FOC_STATE) ||
+        (g_focTrace.switchSeen && g_foc.closedLoopDirectionLost))
     {
         recordFocTrend(tick_ms - g_focTrace.switchTick_ms, faultActive);
     }
@@ -643,7 +644,8 @@ static void updateErrorStatusAndMctrlReference(void)
     }
 
     errorCollectUpdate(&g_errorCollection);
-    bool traceTriggered = g_errorCollection.errorActive || g_foc.closedLoopDirectionRejected;
+    bool traceTriggered = g_errorCollection.errorActive || g_foc.closedLoopDirectionRejected ||
+                          g_foc.closedLoopDirectionLost;
     recordFocTrace(traceTriggered);
 
     if (traceTriggered)

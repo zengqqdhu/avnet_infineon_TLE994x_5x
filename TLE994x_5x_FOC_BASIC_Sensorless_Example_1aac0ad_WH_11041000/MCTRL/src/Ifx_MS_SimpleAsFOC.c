@@ -54,6 +54,10 @@ enum
 };
 
 #define TWO_THIRDS 21845
+#define FOC_OBSERVER_TRACKING_SAMPLES 8U
+#define FOC_OBSERVER_WAIT_SAMPLES 250U
+#define FOC_REVERSE_SPEED_SAMPLES 3U
+#define FOC_HANDOVER_MIN_COS_Q15 16384
 
 /******************************************************************************/
 /*-----------------------Private Function Prototypes--------------------------*/
@@ -160,13 +164,20 @@ static inline Ifx_Math_3PhaseFract16 Ifx_MS_SimpleAsFOC_measureAndReconstruct(If
 }
 
 
-static void Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(Ifx_MS_SimpleAsFOC *self)
+static void Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(Ifx_MS_SimpleAsFOC *self, bool openLoop)
 {
     Ifx_Math_Fract16 referenceSpeedQ15;
 
     if (self->controlInput.enable == true)
     {
         referenceSpeedQ15 = Ifx_MS_SimpleAsFOC_p_calcNormalizedReferenceSpeed(self);
+        if (openLoop)
+        {
+            /* Hold just past the switching threshold while the observer settles. */
+            Ifx_Math_Fract16 handoverSpeed = Ifx_Math_Sat_F16_F32((int32_t)self->param->transitionSpeedUpQ15 + 1);
+            referenceSpeedQ15 = Ifx_Math_Max_F16(-handoverSpeed,
+                Ifx_Math_Min_F16(referenceSpeedQ15, handoverSpeed));
+        }
     }
     else
     {
@@ -211,6 +222,8 @@ static void Ifx_MS_SimpleAsFOC_initTransition(Ifx_MS_SimpleAsFOC *self)
 static void Ifx_MS_SimpleAsFOC_OffEntry(Ifx_MS_SimpleAsFOC *self)
 {
     Ifx_MHA_setBridgeDriverMode(self->mha, BDRV_MODE_OFF);
+    Ifx_MS_SimpleAsFOC_initSpeedAccelerationLimiters(self);
+    self->rateLimitInSpeedQ15 = 0;
 }
 
 
@@ -253,6 +266,9 @@ static void Ifx_MS_SimpleAsFOC_PrepareRunTransition(Ifx_MS_SimpleAsFOC *self)
 /* ------------------------- state i2f ---------------------- */
 static void Ifx_MS_SimpleAsFOC_I2fEntry(Ifx_MS_SimpleAsFOC *self)
 {
+    self->observerTrackingSamples = 0U;
+    self->observerWaitSamples = 0U;
+
     switch (self->state_machine.pri_last_state)
     {
         case MC_STATE_RUN_FOC:
@@ -269,13 +285,50 @@ static void Ifx_MS_SimpleAsFOC_I2fEntry(Ifx_MS_SimpleAsFOC *self)
 }
 
 
-static void Ifx_MS_SimpleAsFOC_I2fDo(Ifx_MS_SimpleAsFOC *self)
+static SinCos Ifx_MS_SimpleAsFOC_updateObserverSpeed(Ifx_MS_SimpleAsFOC *self)
 {
+    Ifx_MDA_FluxEstimator_F16_Output fluxEstimatorOutput;
     Ifx_MDA_SpeedEstimator_F16_Output speedEstimatorOutput;
-    Ifx_MDA_SpeedEstimator_F16_execute(&(self->speedEstimator), self->sinCos);
+    /* PendSV can publish a new flux vector between the two component reads. */
+    uint32_t interruptMask = __get_PRIMASK();
+    __disable_irq();
+    Ifx_MDA_FluxEstimator_F16_getOutput(&self->fluxEstimator, &fluxEstimatorOutput);
+    __set_PRIMASK(interruptMask);
+
+    Ifx_MDA_SpeedEstimator_F16_execute(&self->speedEstimator, fluxEstimatorOutput.sinCos);
     Ifx_MDA_SpeedEstimator_F16_getOutput(&(self->speedEstimator), &speedEstimatorOutput);
     self->estimatedSpeed = speedEstimatorOutput.estimatedSpeed;
-    Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(self);
+    return fluxEstimatorOutput.sinCos;
+}
+
+
+static void Ifx_MS_SimpleAsFOC_I2fDo(Ifx_MS_SimpleAsFOC *self)
+{
+    SinCos fluxAngle = Ifx_MS_SimpleAsFOC_updateObserverSpeed(self);
+    Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(self, true);
+
+    /* Check speed agreement and alignment of the open-loop and flux vectors. */
+    int32_t rampSpeed = self->rateLimitInSpeedQ15;
+    int32_t rampMagnitude = Ifx_Math_Abs_F32(rampSpeed);
+    int32_t speedError = Ifx_Math_Abs_F32(rampSpeed - self->estimatedSpeed);
+    uint32_t interruptMask = __get_PRIMASK();
+    __disable_irq();
+    SinCos openLoopAngle = self->sinCos;
+    __set_PRIMASK(interruptMask);
+    int32_t angleCos = (int32_t)Ifx_Math_Mul_F16(openLoopAngle.cos, fluxAngle.cos) +
+                       Ifx_Math_Mul_F16(openLoopAngle.sin, fluxAngle.sin);
+    if ((rampMagnitude > (self->param->transitionSpeedUpQ15 / 2)) &&
+        (speedError * 4 <= rampMagnitude) && (angleCos >= FOC_HANDOVER_MIN_COS_Q15))
+    {
+        if (self->observerTrackingSamples < FOC_OBSERVER_TRACKING_SAMPLES)
+        {
+            self->observerTrackingSamples++;
+        }
+    }
+    else
+    {
+        self->observerTrackingSamples = 0U;
+    }
     //ToDo: add functionality from function Ifx_MS_FocSolution_F16_subStateOpenLoop
 }
 
@@ -294,33 +347,41 @@ static void Ifx_MS_SimpleAsFOC_I2fTransition(Ifx_MS_SimpleAsFOC *self)
     else if (self->controlInput.enable &&
              (Ifx_Math_Abs_F16(self->rateLimitInSpeedQ15) > self->param->transitionSpeedUpQ15))
     {
-        /* A reversed estimate would drive the closed-loop speed PI toward its current limit. */
-        if (((self->rateLimitInSpeedQ15 > 0) && (self->estimatedSpeed <= 0)) ||
-            ((self->rateLimitInSpeedQ15 < 0) && (self->estimatedSpeed >= 0)))
+        if (self->observerTrackingSamples < FOC_OBSERVER_TRACKING_SAMPLES)
         {
-            self->closedLoopDirectionRejected = true;
-            f_stm_set_new_state(&(self->state_machine), MC_STATE_ERROR);
+            if (++self->observerWaitSamples >= FOC_OBSERVER_WAIT_SAMPLES)
+            {
+                self->closedLoopDirectionRejected = true;
+                Ifx_MHA_setBridgeDriverMode(self->mha, BDRV_MODE_OFF);
+                f_stm_set_new_state(&(self->state_machine), MC_STATE_ERROR);
+            }
             return;
         }
 
-        /* Carry the handover torque into the first closed-loop speed PI update. */
-        Ifx_Math_CmpFract16 transitionCurrent = {
-            .real = 0,
-            .imag = (self->rateLimitInSpeedQ15 > 0) ? self->param->qCurrentAtTransitionQ15
-                                                  : Ifx_Math_Neg_F16(self->param->qCurrentAtTransitionQ15)
-        };
+        /* Express the existing open-loop current vector in the incoming flux frame. */
+        Ifx_MDA_FluxEstimator_F16_Output fluxOutput;
+        Ifx_MDA_IToFController_F16_Output i2fOutput;
+        uint32_t interruptMask = __get_PRIMASK();
+        __disable_irq();
+        SinCos openLoopAngle = self->sinCos;
+        Ifx_MDA_FluxEstimator_F16_getOutput(&self->fluxEstimator, &fluxOutput);
+        Ifx_MDA_IToFController_F16_getOutput(&self->iToF, &i2fOutput);
+        __set_PRIMASK(interruptMask);
+        Ifx_Math_CmpFract16 currentAlphaBeta = Ifx_Math_InvPark_F16(i2fOutput.refCurrent, openLoopAngle);
+        Ifx_Math_CmpFract16 transitionCurrent = Ifx_Math_Park_F16(currentAlphaBeta, fluxOutput.sinCos);
         Ifx_Math_Fract16 transitionTorque = Ifx_MDA_RefCurrentGen_F16_calcLimitedTorque(
             &self->refCurrentGen, transitionCurrent);
         transitionTorque = Ifx_Math_Limit_F16_execute(&self->torqueLimit, transitionTorque);
         Ifx_Math_Pi_F16_setIntegPreviousValue(&self->speedPi, transitionTorque);
         self->antiWindupCtrl = Ifx_Math_Pi_F16_AntiWindupCtrl_no;
+        self->reverseSpeedSamples = 0U;
 
         __disable_irq();
         self->dqCommand = transitionCurrent;
 
         /* switch state */
         f_stm_set_new_state(&(self->state_machine), MC_STATE_RUN_FOC);
-        __enable_irq();
+        __set_PRIMASK(interruptMask);
         // Ifx_Math_SpeedPreControl_F16_setPreviousSpeed(&(self->speedControl.speedPreControl),
         // self->rateLimitInSpeedQ15);
 
@@ -341,17 +402,26 @@ static void Ifx_MS_SimpleAsFOC_FOCDo(Ifx_MS_SimpleAsFOC *self)
     Ifx_Math_Fract16                  torqueOutTorqueLimit;
     Ifx_Math_Fract16                  torqueOutPowerLimitation;
     Ifx_Math_Fract16                  torqueOutRefCurrentGen;
-    Ifx_MDA_SpeedEstimator_F16_Output speedEstimatorOutput;
     Ifx_MDA_RefCurrentGen_F16_Output  refCurrentGenOutput;
     Ifx_Math_CmpFract16               refCurrents;
 
-    /* Execute speed estimator */
-    Ifx_MDA_SpeedEstimator_F16_execute(&(self->speedEstimator), self->sinCos);
-    Ifx_MDA_SpeedEstimator_F16_getOutput(&(self->speedEstimator), &speedEstimatorOutput);
-    self->estimatedSpeed = speedEstimatorOutput.estimatedSpeed;
+    (void)Ifx_MS_SimpleAsFOC_updateObserverSpeed(self);
+    if (((self->rateLimitInSpeedQ15 > 0) && (self->estimatedSpeed < 0)) ||
+        ((self->rateLimitInSpeedQ15 < 0) && (self->estimatedSpeed > 0)))
+    {
+        /* Freeze the PI and request zero current while confirming a reversal. */
+        self->dqCommand = (Ifx_Math_CmpFract16){ .real = 0, .imag = 0 };
+        if (++self->reverseSpeedSamples >= FOC_REVERSE_SPEED_SAMPLES)
+        {
+            self->closedLoopDirectionLost = true;
+            Ifx_MHA_setBridgeDriverMode(self->mha, BDRV_MODE_OFF);
+        }
+        return;
+    }
+    self->reverseSpeedSamples = 0U;
 
     /* Calculate the reference speed */
-    Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(self);
+    Ifx_MS_SimpleAsFOC_calculateReferenceSpeed(self, false);
     //TODO: replace focsolution functions from within here
 
     /* Get reference torque from speed PI controller and speed pre control, and limit it. */
@@ -384,7 +454,7 @@ static void Ifx_MS_SimpleAsFOC_FOCDo(Ifx_MS_SimpleAsFOC *self)
 
 static void Ifx_MS_SimpleAsFOC_FOCTransition(Ifx_MS_SimpleAsFOC *self)
 {
-    if (self->errorState == MC_ERRSTATE_ERROR_OCCURRED)
+    if (self->closedLoopDirectionLost || (self->errorState == MC_ERRSTATE_ERROR_OCCURRED))
     {
         f_stm_set_new_state(&(self->state_machine), MC_STATE_ERROR);
     }
@@ -411,11 +481,12 @@ static void Ifx_MS_SimpleAsFOC_ErrorEntry(Ifx_MS_SimpleAsFOC *self)
 
 static void Ifx_MS_SimpleAsFOC_ErrorTransition(Ifx_MS_SimpleAsFOC *self)
 {
-    if (self->closedLoopDirectionRejected)
+    if (self->closedLoopDirectionRejected || self->closedLoopDirectionLost)
     {
         if (!self->controlInput.enable && (self->errorState == MC_ERRSTATE_NO_ERROR))
         {
             self->closedLoopDirectionRejected = false;
+            self->closedLoopDirectionLost = false;
             f_stm_set_new_state(&(self->state_machine), MC_STATE_STOP);
         }
     }
