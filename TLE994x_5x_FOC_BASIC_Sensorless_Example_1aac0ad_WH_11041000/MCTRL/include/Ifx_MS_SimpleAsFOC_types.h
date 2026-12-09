@@ -351,6 +351,7 @@ typedef struct
      * Error state
      */
     Ifx_MS_SimpleAsFOC_ErrorState errorState;
+    bool closedLoopDirectionRejected;
 }Ifx_MS_SimpleAsFOC;
 
 #endif /* IFX_MS_SIMPLE_AS_FOC_TYPES_H */

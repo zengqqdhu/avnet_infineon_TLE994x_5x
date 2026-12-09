@@ -580,10 +580,10 @@ static void updateErrorStatusAndMctrlReference(void)
     }
 
     errorCollectUpdate(&g_errorCollection);
-    recordFocTrace(g_errorCollection.errorActive);
+    bool traceTriggered = g_errorCollection.errorActive || g_foc.closedLoopDirectionRejected;
+    recordFocTrace(traceTriggered);
 
-    /* disable motor control in case of active errors */
-    if (g_errorCollection.errorActive)
+    if (traceTriggered)
     {
         if (g_focFaultSnapshot.valid == 0U)
         {
@@ -601,7 +601,11 @@ static void updateErrorStatusAndMctrlReference(void)
             g_focFaultSnapshot.currentCommandQQ15 = g_foc.dqCommand.imag;
             g_focFaultSnapshot.valid = 1U;
         }
+    }
 
+    /* disable motor control in case of active errors */
+    if (g_errorCollection.errorActive)
+    {
         /* reset user reference in case of active errors */
         g_focExampleControlInputParam.enable             = false;
         g_focExampleControlInputParam.referenceSpeed_rpm = 0;

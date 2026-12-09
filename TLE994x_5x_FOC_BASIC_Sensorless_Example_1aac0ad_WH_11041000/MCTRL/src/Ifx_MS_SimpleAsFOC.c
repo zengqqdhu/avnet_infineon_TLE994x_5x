@@ -291,8 +291,18 @@ static void Ifx_MS_SimpleAsFOC_I2fTransition(Ifx_MS_SimpleAsFOC *self)
     {
         f_stm_set_new_state(&(self->state_machine), MC_STATE_STOP);
     }
-    else if (Ifx_Math_Abs_F16(self->rateLimitInSpeedQ15) > self->param->transitionSpeedUpQ15)
+    else if (self->controlInput.enable &&
+             (Ifx_Math_Abs_F16(self->rateLimitInSpeedQ15) > self->param->transitionSpeedUpQ15))
     {
+        /* A reversed estimate would drive the closed-loop speed PI toward its current limit. */
+        if (((self->rateLimitInSpeedQ15 > 0) && (self->estimatedSpeed <= 0)) ||
+            ((self->rateLimitInSpeedQ15 < 0) && (self->estimatedSpeed >= 0)))
+        {
+            self->closedLoopDirectionRejected = true;
+            f_stm_set_new_state(&(self->state_machine), MC_STATE_ERROR);
+            return;
+        }
+
         __disable_irq();
 
         /* init angle of fluxestimator */
@@ -394,7 +404,15 @@ static void Ifx_MS_SimpleAsFOC_ErrorEntry(Ifx_MS_SimpleAsFOC *self)
 
 static void Ifx_MS_SimpleAsFOC_ErrorTransition(Ifx_MS_SimpleAsFOC *self)
 {
-    if (self->errorState == MC_ERRSTATE_NO_ERROR)
+    if (self->closedLoopDirectionRejected)
+    {
+        if (!self->controlInput.enable && (self->errorState == MC_ERRSTATE_NO_ERROR))
+        {
+            self->closedLoopDirectionRejected = false;
+            f_stm_set_new_state(&(self->state_machine), MC_STATE_STOP);
+        }
+    }
+    else if (self->errorState == MC_ERRSTATE_NO_ERROR)
     {
         /* switch state */
         f_stm_set_new_state(&(self->state_machine), MC_STATE_RUN_I2F);
