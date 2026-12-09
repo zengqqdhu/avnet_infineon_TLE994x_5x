@@ -237,6 +237,61 @@ __USED volatile struct
     uint8_t postSwitchSamples;
 } g_focTrace;
 
+#define FOC_TREND_SAMPLES 10U
+#define FOC_TREND_PERIOD_MS 100U
+
+typedef struct
+{
+    uint16_t elapsed_ms;
+    int16_t estimatedSpeedQ15;
+    int16_t currentCommandQQ15;
+    int16_t fluxSinQ15;
+    int16_t fluxCosQ15;
+} FocTrendSample;
+
+__USED volatile struct
+{
+    FocTrendSample samples[FOC_TREND_SAMPLES];
+    FocTrendSample firstReverse;
+    uint8_t next;
+    uint8_t count;
+    uint8_t reverseSeen;
+} g_focTrend;
+
+static void recordFocTrend(uint32_t elapsed_ms, bool faultActive)
+{
+    bool reverse = ((g_foc.rateLimitInSpeedQ15 > 0) && (g_foc.estimatedSpeed < 0)) ||
+                   ((g_foc.rateLimitInSpeedQ15 < 0) && (g_foc.estimatedSpeed > 0));
+    bool firstReverse = reverse && !g_focTrend.reverseSeen;
+    bool periodicSample = ((elapsed_ms % FOC_TREND_PERIOD_MS) == 0U);
+    if (!firstReverse && !periodicSample && !faultActive)
+    {
+        return;
+    }
+
+    FocTrendSample sample = {
+        .elapsed_ms = (uint16_t)elapsed_ms,
+        .estimatedSpeedQ15 = g_foc.estimatedSpeed,
+        .currentCommandQQ15 = g_foc.dqCommand.imag,
+        .fluxSinQ15 = g_foc.fluxEstimator.p_output.sinCos.sin,
+        .fluxCosQ15 = g_foc.fluxEstimator.p_output.sinCos.cos
+    };
+    if (firstReverse)
+    {
+        g_focTrend.firstReverse = sample;
+        g_focTrend.reverseSeen = 1U;
+    }
+    if (periodicSample || faultActive)
+    {
+        g_focTrend.samples[g_focTrend.next] = sample;
+        g_focTrend.next = (g_focTrend.next + 1U) % FOC_TREND_SAMPLES;
+        if (g_focTrend.count < FOC_TREND_SAMPLES)
+        {
+            g_focTrend.count++;
+        }
+    }
+}
+
 static void appendFocTraceSample(volatile FocTraceWindow *window, const FocTraceSample *sample)
 {
     window->samples[window->next] = *sample;
@@ -263,6 +318,11 @@ static void recordFocTrace(bool faultActive)
     {
         g_focTrace.switchSeen = 1U;
         g_focTrace.switchTick_ms = tick_ms;
+    }
+
+    if (motorState == FOC_TRACE_RUN_FOC_STATE)
+    {
+        recordFocTrend(tick_ms - g_focTrace.switchTick_ms, faultActive);
     }
 
     if ((tick_ms % 2U) != 0U && !faultActive && !firstClosedLoop)
@@ -577,6 +637,9 @@ static void updateErrorStatusAndMctrlReference(void)
         g_focTrace.switchTick_ms = 0U;
         g_focTrace.switchSeen = 0U;
         g_focTrace.postSwitchSamples = 0U;
+        g_focTrend.next = 0U;
+        g_focTrend.count = 0U;
+        g_focTrend.reverseSeen = 0U;
     }
 
     errorCollectUpdate(&g_errorCollection);
