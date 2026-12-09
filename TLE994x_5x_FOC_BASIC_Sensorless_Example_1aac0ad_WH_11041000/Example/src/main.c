@@ -187,6 +187,24 @@ __USED volatile ErrorCollection         g_errorCollection = {
 /* FOC example control input */
 extern FocExampleControlInput_Param     g_focExampleControlInputParam;
 
+/* Keep the first fault snapshot in RAM for the Keil debugger. */
+__USED volatile struct
+{
+    uint32_t valid;
+    uint32_t bdrvStatus;
+    int16_t referenceSpeed_rpm;
+    uint8_t enable;
+    uint8_t motorState;
+    int16_t estimatedSpeedQ15;
+    int16_t dcLinkVoltageQ15;
+    int16_t voltageDQ15;
+    int16_t voltageQQ15;
+    int16_t currentDQ15;
+    int16_t currentQQ15;
+    int16_t currentCommandDQ15;
+    int16_t currentCommandQQ15;
+} g_focFaultSnapshot;
+
 /******************************************************************************/
 /*-------------------------Function Implementations---------------------------*/
 /******************************************************************************/
@@ -465,6 +483,7 @@ static void updateErrorStatusAndMctrlReference(void)
     {
         g_focExampleControlInputParam.resetErrors = false;
         errorCollectResetErrors(&g_errorCollection);
+        g_focFaultSnapshot.valid = 0U;
     }
 
     errorCollectUpdate(&g_errorCollection);
@@ -472,6 +491,23 @@ static void updateErrorStatusAndMctrlReference(void)
     /* disable motor control in case of active errors */
     if (g_errorCollection.errorActive)
     {
+        if (g_focFaultSnapshot.valid == 0U)
+        {
+            g_focFaultSnapshot.bdrvStatus = BDRV->STS.reg;
+            g_focFaultSnapshot.referenceSpeed_rpm = g_focExampleControlInputParam.referenceSpeed_rpm;
+            g_focFaultSnapshot.enable = g_focExampleControlInputParam.enable;
+            g_focFaultSnapshot.motorState = g_foc.state_machine.par_actual_state;
+            g_focFaultSnapshot.estimatedSpeedQ15 = g_foc.estimatedSpeed;
+            g_focFaultSnapshot.dcLinkVoltageQ15 = g_foc.dcLinkVoltageQ15;
+            g_focFaultSnapshot.voltageDQ15 = g_foc.voltageDQ.real;
+            g_focFaultSnapshot.voltageQQ15 = g_foc.voltageDQ.imag;
+            g_focFaultSnapshot.currentDQ15 = g_foc.currentsDQ.real;
+            g_focFaultSnapshot.currentQQ15 = g_foc.currentsDQ.imag;
+            g_focFaultSnapshot.currentCommandDQ15 = g_foc.dqCommand.real;
+            g_focFaultSnapshot.currentCommandQQ15 = g_foc.dqCommand.imag;
+            g_focFaultSnapshot.valid = 1U;
+        }
+
         /* reset user reference in case of active errors */
         g_focExampleControlInputParam.enable             = false;
         g_focExampleControlInputParam.referenceSpeed_rpm = 0;

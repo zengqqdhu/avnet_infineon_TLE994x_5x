@@ -5,3 +5,5 @@ __pycache__/
 *.uvguix.*
 JLinkLog.txt
 launch-tool.log
+/debug.log
+/debug-build.log
