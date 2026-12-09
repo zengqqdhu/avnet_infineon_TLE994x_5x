@@ -303,13 +303,20 @@ static void Ifx_MS_SimpleAsFOC_I2fTransition(Ifx_MS_SimpleAsFOC *self)
             return;
         }
 
+        /* Carry the handover torque into the first closed-loop speed PI update. */
+        Ifx_Math_CmpFract16 transitionCurrent = {
+            .real = 0,
+            .imag = (self->rateLimitInSpeedQ15 > 0) ? self->param->qCurrentAtTransitionQ15
+                                                  : Ifx_Math_Neg_F16(self->param->qCurrentAtTransitionQ15)
+        };
+        Ifx_Math_Fract16 transitionTorque = Ifx_MDA_RefCurrentGen_F16_calcLimitedTorque(
+            &self->refCurrentGen, transitionCurrent);
+        transitionTorque = Ifx_Math_Limit_F16_execute(&self->torqueLimit, transitionTorque);
+        Ifx_Math_Pi_F16_setIntegPreviousValue(&self->speedPi, transitionTorque);
+        self->antiWindupCtrl = Ifx_Math_Pi_F16_AntiWindupCtrl_no;
+
         __disable_irq();
-
-        /* init angle of fluxestimator */
-        // Ifx_MDA_FluxEstimator_F16_setPreviousAngle(&(self->fluxEstimator), self->iToF.p_anglePreviousValue);
-
-        /* init speed controller */
-        self->dqCommand.imag = self->param->qCurrentAtTransitionQ15;
+        self->dqCommand = transitionCurrent;
 
         /* switch state */
         f_stm_set_new_state(&(self->state_machine), MC_STATE_RUN_FOC);
