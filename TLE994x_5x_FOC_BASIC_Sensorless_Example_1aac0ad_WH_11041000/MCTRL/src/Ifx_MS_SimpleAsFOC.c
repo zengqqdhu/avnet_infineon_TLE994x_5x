@@ -58,6 +58,9 @@ enum
 #define FOC_OBSERVER_WAIT_SAMPLES 250U
 #define FOC_REVERSE_SPEED_SAMPLES 3U
 #define FOC_HANDOVER_MIN_COS_Q15 16384
+/* 90% of 1/sqrt(3) leaves pulse-width margin for the 20 kHz PWM dead time
+ * and single-shunt sampling shifts, which can otherwise run into the rails. */
+#define FOC_MAX_VOLTAGE_TO_VDC_Q15 17026
 /* About 1 N*m/s in either direction at the configured 2 ms speed-loop period. */
 #define FOC_TORQUE_STEP_Q15 64
 
@@ -594,7 +597,7 @@ void Ifx_MS_SimpleAsFOC_executeFast(Ifx_MS_SimpleAsFOC *self)
 
     /* Field Oriented Controller */
     Ifx_Math_Fract16 maxVoltageAmplitude;
-    maxVoltageAmplitude = Ifx_Math_Mul_F16(self->dcLinkVoltageQ15, IFX_MATH_ONE_OVER_SQRT3_Q15);
+    maxVoltageAmplitude = Ifx_Math_Mul_F16(self->dcLinkVoltageQ15, FOC_MAX_VOLTAGE_TO_VDC_Q15);
     self->currentsDQ    = Ifx_Math_Park_F16(self->currentsAlphaBeta, self->sinCos);
     Ifx_MDA_FocController_F16_execute(&(self->focController), self->currentsDQ, dqCommand, maxVoltageAmplitude,
         speed);
